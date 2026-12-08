@@ -42,7 +42,11 @@
     backupFolderEnabled:()=>false,
     selectBackupFolder:()=>calls.push(["selectBackupFolder"]),
     saveFolderBackup:json=>calls.push(["saveFolderBackup",json]),
-    openPlaceOnMap:id=>calls.push(["openPlaceOnMap",id])
+    openPlaceOnMap:id=>calls.push(["openPlaceOnMap",id]),
+    rompslompHasToken:()=>false,
+    rompslompSetToken:token=>!!token,
+    rompslompClearToken:()=>{},
+    rompslompRequest:(id,method,path,body)=>calls.push(["rompslompRequest",id,method,path,body])
   };
   const errors=[];
   window.addEventListener("error",e=>errors.push(e.message||"JavaScript error"));
@@ -66,6 +70,13 @@
         const settings=document.querySelector('.navBtn[data-target="settings"]');
         settings.click();
         assert(document.getElementById("restoreSnapshot"),"Safety snapshot restore is missing");
+        const exportTab=document.querySelector('.navBtn[data-target="export"]');
+        assert(exportTab,"Export navigation is missing");
+        exportTab.click();
+        assert(document.getElementById("viewExport").classList.contains("active"),"Export view did not open");
+        assert(document.getElementById("rompslompDetails").open,"Rompslomp integration should be visible when Export opens");
+        assert(document.getElementById("rompslompExportButton").disabled,"Export must stay disabled until a customer connection is configured");
+        assert(document.getElementById("rompslompMappings").textContent.includes("Load customers"),"Project mapping setup guidance is missing");
         const history=document.querySelector('.navBtn[data-target="history"]');
         assert(history,"History navigation is missing");
         history.click();

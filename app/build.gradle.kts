@@ -10,8 +10,8 @@ android {
         applicationId = "nl.workclock.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "0.5.0"
+        versionCode = 18
+        versionName = "0.6.0"
     }
 
     signingConfigs {
@@ -53,4 +53,5 @@ dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("com.google.android.gms:play-services-location:21.4.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }

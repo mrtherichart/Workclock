@@ -30,7 +30,11 @@
     backupFolderEnabled:()=>false,
     selectBackupFolder:()=>{},
     saveFolderBackup:()=>{},
-    openPlaceOnMap:()=>{}
+    openPlaceOnMap:()=>{},
+    rompslompHasToken:()=>false,
+    rompslompSetToken:token=>!!token,
+    rompslompClearToken:()=>{},
+    rompslompRequest:()=>{}
   };
   const errors=[];
   window.addEventListener("error",event=>errors.push(event.message||"JavaScript error"));

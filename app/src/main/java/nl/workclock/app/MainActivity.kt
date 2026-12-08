@@ -23,6 +23,7 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var pendingBackup: String? = null
     private val backupExecutor = Executors.newSingleThreadExecutor()
+    private val rompslompExecutor = Executors.newSingleThreadExecutor()
     private var pageReady = false
     private var screenVisible = false
     private var lastNativeFix: JSONObject? = null
@@ -236,6 +237,33 @@ class MainActivity : Activity() {
 
         @JavascriptInterface fun getEvents(): String = EventStore.read(applicationContext)
 
+        @JavascriptInterface fun rompslompHasToken(): Boolean =
+            RompslompCredentials.hasToken(applicationContext)
+
+        @JavascriptInterface fun rompslompSetToken(token: String): Boolean =
+            RompslompCredentials.save(applicationContext, token)
+
+        @JavascriptInterface fun rompslompClearToken() =
+            RompslompCredentials.clear(applicationContext)
+
+        @JavascriptInterface fun rompslompRequest(
+            requestId: String, method: String, path: String, bodyJson: String
+        ) {
+            if (!Regex("[A-Za-z0-9_-]{1,100}").matches(requestId)) return
+            if (bodyJson.length > 100_000) return
+            rompslompExecutor.execute {
+                val result = RompslompApi.request(applicationContext, method, path, bodyJson)
+                runOnUiThread {
+                    if (pageReady && ::webView.isInitialized) {
+                        webView.evaluateJavascript(
+                            "window.__WorkClockRompslompResponse?.(${JSONObject.quote(requestId)}, ${result});",
+                            null
+                        )
+                    }
+                }
+            }
+        }
+
         @JavascriptInterface fun acknowledgeEvent(id: String) =
             EventStore.acknowledge(applicationContext, id)
 
@@ -412,6 +440,7 @@ class MainActivity : Activity() {
         webView.removeJavascriptInterface("WorkClockAndroid")
         webView.destroy()
         backupExecutor.shutdown()
+        rompslompExecutor.shutdown()
         super.onDestroy()
     }
 }

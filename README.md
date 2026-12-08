@@ -20,6 +20,21 @@ The [Wiki](https://github.com/mrtherichart/Workclock/wiki) covers the usual jobs
 - [Fill in a weekly work slip](https://github.com/mrtherichart/Workclock/wiki/Weeks)
 - [Back up your records](https://github.com/mrtherichart/Workclock/wiki/Backups)
 
+## Rompslomp export
+
+The Export tab can connect to a Rompslomp administration with a personal API token,
+load its customers and link each WorkClock project to a customer. Confirmed work
+segments are exported as Rompslomp hour entries with the customer ID and no project
+ID, so a project can be assigned later in Rompslomp. Break time is deducted proportionally
+from each segment; the original clock interval and WorkClock project name remain in the
+hour description.
+
+WorkClock stores export IDs and fingerprints to avoid sending the same segment twice
+and to update an existing Rompslomp hour when a recorded segment changes. Ambiguous
+network results are held for manual checking before a retry. The API token is encrypted
+with Android Keystore and excluded from Android backup; customer links and export history
+are included in the normal WorkClock data backup.
+
 ## Language support
 
 WorkClock supports English, Dutch, German, French and Spanish. Open **Settings → Language**

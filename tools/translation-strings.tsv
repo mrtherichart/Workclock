@@ -428,3 +428,80 @@ Not configured	Niet ingesteld	Nicht eingerichtet	Non configuré	No configurado
 not configured	niet ingesteld	nicht eingerichtet	non configuré	sin configurar
 Background detection:	Achtergronddetectie:	Hintergrunderkennung:	Détection en arrière-plan :	Detección en segundo plano:
 Background setup:	Achtergrondinstelling:	Hintergrund-Einrichtung:	Configuration en arrière-plan :	Configuración en segundo plano:
+Export	Exporteren	Export	Export	Exportar
+Send confirmed work hours to your administration.	Verstuur bevestigde uren naar je administratie.	Bestätigte Arbeitsstunden an deine Buchhaltung senden.	Envoyer les heures confirmées à votre comptabilité.	Enviar las horas confirmadas a tu administración.
+Rompslomp	Rompslomp	Rompslomp	Rompslomp	Rompslomp
+Not connected	Niet gekoppeld	Nicht verbunden	Non connecté	No conectado
+Connect your Rompslomp administration with a personal API token. The token stays encrypted on this device.	Koppel je Rompslomp-administratie met een persoonlijk API-token. Het token blijft versleuteld op dit apparaat.	Verbinde deine Rompslomp-Verwaltung mit einem persönlichen API-Token. Das Token bleibt auf diesem Gerät verschlüsselt.	Connectez votre administration Rompslomp avec un jeton API personnel. Le jeton reste chiffré sur cet appareil.	Conecta tu administración de Rompslomp con un token API personal. El token permanece cifrado en este dispositivo.
+Rompslomp API token	Rompslomp API-token	Rompslomp-API-Token	Jeton API Rompslomp	Token API de Rompslomp
+Paste your API token	Plak je API-token	API-Token einfügen	Collez votre jeton API	Pega tu token API
+Connect and load customers	Koppelen en klanten ophalen	Verbinden und Kunden laden	Connecter et charger les clients	Conectar y cargar clientes
+Create a token in Rompslomp under My account → My API tokens.	Maak in Rompslomp een token aan via Mijn account → Mijn API-tokens.	Erstelle in Rompslomp ein Token unter Mein Konto → Meine API-Tokens.	Créez un jeton dans Rompslomp sous Mon compte → Mes jetons API.	Crea un token en Rompslomp en Mi cuenta → Mis tokens API.
+Rompslomp connected	Rompslomp gekoppeld	Rompslomp verbunden	Rompslomp connecté	Rompslomp conectado
+Disconnect	Ontkoppelen	Trennen	Déconnecter	Desconectar
+Administration	Administratie	Verwaltung	Administration	Administración
+Load administrations first	Laad eerst de administraties	Lade zuerst die Verwaltungen	Chargez d’abord les administrations	Carga primero las administraciones
+Refresh administrations	Administraties vernieuwen	Verwaltungen aktualisieren	Actualiser les administrations	Actualizar administraciones
+Refresh customers	Klanten vernieuwen	Kunden aktualisieren	Actualiser les clients	Actualizar clientes
+Customers have not been loaded yet.	Klanten zijn nog niet opgehaald.	Kunden wurden noch nicht geladen.	Les clients n’ont pas encore été chargés.	Aún no se han cargado los clientes.
+Project links	Projectkoppelingen	Projektverknüpfungen	Liaisons de projets	Vínculos de proyectos
+WorkClock → customer	WorkClock → klant	WorkClock → Kunde	WorkClock → client	WorkClock → cliente
+Choose which Rompslomp customer belongs to each WorkClock project. Rompslomp projects are not created by this API connection; hours are sent without a project and can be assigned later in Rompslomp.	Kies welke Rompslomp-klant bij elk WorkClock-project hoort. Projecten worden niet via deze API-koppeling aangemaakt; uren worden zonder project verstuurd en kun je later in Rompslomp koppelen.	Wähle aus, welcher Rompslomp-Kunde zu jedem WorkClock-Projekt gehört. Projekte werden über diese API-Verbindung nicht angelegt; Stunden werden ohne Projekt übertragen und können später in Rompslomp zugeordnet werden.	Choisissez le client Rompslomp associé à chaque projet WorkClock. Les projets ne sont pas créés par cette connexion API ; les heures sont envoyées sans projet et pourront être associées plus tard dans Rompslomp.	Elige qué cliente de Rompslomp corresponde a cada proyecto de WorkClock. Esta conexión API no crea proyectos; las horas se envían sin proyecto y podrás asignarlas más tarde en Rompslomp.
+Export hours	Uren exporteren	Stunden exportieren	Exporter les heures	Exportar horas
+Confirmed days only	Alleen bevestigde dagen	Nur bestätigte Tage	Journées confirmées uniquement	Solo días confirmados
+Period	Periode	Zeitraum	Période	Periodo
+This month	Deze maand	Dieser Monat	Ce mois-ci	Este mes
+Previous month	Vorige maand	Letzter Monat	Mois précédent	Mes anterior
+This week	Deze week	Diese Woche	Cette semaine	Esta semana
+Previous week	Vorige week	Letzte Woche	Semaine précédente	Semana anterior
+Custom dates	Aangepaste datums	Benutzerdefinierte Daten	Dates personnalisées	Fechas personalizadas
+From	Van	Von	Du	Desde
+To	Tot	Bis	Au	Hasta
+Export hours to Rompslomp	Uren naar Rompslomp exporteren	Stunden nach Rompslomp exportieren	Exporter les heures vers Rompslomp	Exportar horas a Rompslomp
+Choose a period to preview the hours.	Kies een periode om de uren te bekijken.	Wähle einen Zeitraum, um die Stunden anzuzeigen.	Choisissez une période pour afficher les heures.	Elige un periodo para ver las horas.
+Export history	Exportgeschiedenis	Exportverlauf	Historique des exports	Historial de exportaciones
+records	registraties	Einträge	enregistrements	registros
+No WorkClock projects yet.	Nog geen WorkClock-projecten.	Noch keine WorkClock-Projekte.	Aucun projet WorkClock pour le moment.	Todavía no hay proyectos de WorkClock.
+Load customers from Rompslomp to link your WorkClock projects.	Haal klanten uit Rompslomp op om je WorkClock-projecten te koppelen.	Lade Kunden aus Rompslomp, um deine WorkClock-Projekte zu verknüpfen.	Chargez les clients de Rompslomp pour associer vos projets WorkClock.	Carga los clientes de Rompslomp para vincular tus proyectos de WorkClock.
+Choose a Rompslomp customer	Kies een Rompslomp-klant	Rompslomp-Kunden auswählen	Choisir un client Rompslomp	Elegir un cliente de Rompslomp
+Rompslomp customer for	Rompslomp-klant voor	Rompslomp-Kunde für	Client Rompslomp pour	Cliente de Rompslomp para
+To export	Te exporteren	Zu exportieren	À exporter	Por exportar
+Net hours	Netto-uren	Netto-Stunden	Heures nettes	Horas netas
+Unlinked	Niet gekoppeld	Nicht verknüpft	Non associé	Sin vincular
+Already exported	Al geëxporteerd	Bereits exportiert	Déjà exporté	Ya exportado
+Will update	Wordt bijgewerkt	Wird aktualisiert	Sera mis à jour	Se actualizará
+No confirmed hours in this period.	Geen bevestigde uren in deze periode.	Keine bestätigten Stunden in diesem Zeitraum.	Aucune heure confirmée sur cette période.	No hay horas confirmadas en este periodo.
+No hours to show for this period.	Geen uren om te tonen voor deze periode.	Keine Stunden für diesen Zeitraum.	Aucune heure à afficher pour cette période.	No hay horas que mostrar en este periodo.
+project entries have no customer link. Link them above; mapped entries can still be exported.	projectregels hebben geen klantkoppeling. Koppel ze hierboven; gekoppelde regels kunnen wel worden geëxporteerd.	Projekteinträge haben keine Kundenverknüpfung. Verknüpfe sie oben; zugeordnete Einträge können trotzdem exportiert werden.	entrées de projet n’ont pas de client associé. Associez-les ci-dessus ; les entrées liées peuvent tout de même être exportées.	entradas de proyecto no tienen cliente vinculado. Vincúlalas arriba; las entradas vinculadas sí se pueden exportar.
+entries need checking in Rompslomp before retrying.	registraties moeten in Rompslomp gecontroleerd worden voordat je opnieuw probeert.	Einträge müssen vor einem erneuten Versuch in Rompslomp geprüft werden.	entrées doivent être vérifiées dans Rompslomp avant de réessayer.	entradas deben comprobarse en Rompslomp antes de volver a intentarlo.
+Send to Rompslomp	Naar Rompslomp sturen	An Rompslomp senden	Envoyer vers Rompslomp	Enviar a Rompslomp
+Loading Rompslomp administrations…	Rompslomp-administraties laden…	Rompslomp-Verwaltungen werden geladen…	Chargement des administrations Rompslomp…	Cargando administraciones de Rompslomp…
+No administrations were returned by Rompslomp.	Rompslomp heeft geen administraties teruggegeven.	Rompslomp hat keine Verwaltungen zurückgegeben.	Rompslomp n’a renvoyé aucune administration.	Rompslomp no devolvió ninguna administración.
+Choose the administration to use.	Kies de administratie die je wilt gebruiken.	Wähle die zu verwendende Verwaltung.	Choisissez l’administration à utiliser.	Elige la administración que quieres usar.
+administrations found.	administraties gevonden.	Verwaltungen gefunden.	administrations trouvées.	administraciones encontradas.
+Loading customers…	Klanten laden…	Kunden werden geladen…	Chargement des clients…	Cargando clientes…
+customers loaded.	klanten opgehaald.	Kunden geladen.	clients chargés.	clientes cargados.
+Could not load customers.	Kon de klanten niet ophalen.	Kunden konnten nicht geladen werden.	Impossible de charger les clients.	No se pudieron cargar los clientes.
+Could not connect to Rompslomp.	Kon geen verbinding maken met Rompslomp.	Verbindung zu Rompslomp fehlgeschlagen.	Impossible de se connecter à Rompslomp.	No se pudo conectar con Rompslomp.
+Choose an administration first.	Kies eerst een administratie.	Wähle zuerst eine Verwaltung.	Choisissez d’abord une administration.	Elige primero una administración.
+Paste your Rompslomp API token first.	Plak eerst je Rompslomp API-token.	Füge zuerst dein Rompslomp-API-Token ein.	Collez d’abord votre jeton API Rompslomp.	Pega primero tu token API de Rompslomp.
+Connect from the WorkClock Android app.	Koppel vanuit de WorkClock Android-app.	Verbinde dich über die WorkClock-Android-App.	Connectez-vous depuis l’application Android WorkClock.	Conéctate desde la aplicación Android de WorkClock.
+Could not store the API token securely.	Kon het API-token niet veilig opslaan.	Das API-Token konnte nicht sicher gespeichert werden.	Impossible d’enregistrer le jeton API en toute sécurité.	No se pudo guardar el token API de forma segura.
+Rompslomp disconnected. Saved project links and export history remain on this device.	Rompslomp ontkoppeld. Projectkoppelingen en exportgeschiedenis blijven op dit apparaat staan.	Rompslomp getrennt. Projektverknüpfungen und Exportverlauf bleiben auf diesem Gerät erhalten.	Rompslomp déconnecté. Les liens de projets et l’historique des exports restent sur cet appareil.	Rompslomp desconectado. Los vínculos de proyectos y el historial de exportaciones permanecen en este dispositivo.
+Sending	Versturen	Senden	Envoi	Enviando
+done	klaar	erledigt	terminé	hecho
+failed	mislukt	fehlgeschlagen	échoué	fallido
+hours sent.	uren verstuurd.	Stunden gesendet.	heures envoyées.	horas enviadas.
+failed. Correct the problem and retry.	mislukt. Los het probleem op en probeer opnieuw.	fehlgeschlagen. Behebe das Problem und versuche es erneut.	ont échoué. Corrigez le problème et réessayez.	fallaron. Corrige el problema y vuelve a intentarlo.
+hours sent to Rompslomp.	uren naar Rompslomp verstuurd.	Stunden an Rompslomp gesendet.	heures envoyées à Rompslomp.	horas enviadas a Rompslomp.
+Rompslomp accepted the request but returned no hour ID. Check Rompslomp before retrying.	Rompslomp heeft het verzoek geaccepteerd maar geen uren-ID teruggegeven. Controleer Rompslomp voordat je opnieuw probeert.	Rompslomp hat die Anfrage angenommen, aber keine Stunden-ID zurückgegeben. Prüfe Rompslomp vor einem erneuten Versuch.	Rompslomp a accepté la demande sans renvoyer d’identifiant d’heure. Vérifiez Rompslomp avant de réessayer.	Rompslomp aceptó la solicitud, pero no devolvió un ID de horas. Comprueba Rompslomp antes de volver a intentarlo.
+Check in Rompslomp	Controleren in Rompslomp	In Rompslomp prüfen	À vérifier dans Rompslomp	Comprobar en Rompslomp
+Failed	Mislukt	Fehlgeschlagen	Échec	Fallido
+Updated	Bijgewerkt	Aktualisiert	Mis à jour	Actualizado
+Exported	Geëxporteerd	Exportiert	Exporté	Exportado
+No exports yet.	Nog geen exports.	Noch keine Exporte.	Aucun export pour le moment.	Todavía no hay exportaciones.
+Retry after checking	Na controle opnieuw proberen	Nach Prüfung erneut versuchen	Réessayer après vérification	Reintentar después de comprobar
+I checked Rompslomp and this entry is not there. Allow WorkClock to retry it?	Ik heb in Rompslomp gecontroleerd en deze registratie staat er niet. Mag WorkClock het opnieuw proberen?	Ich habe in Rompslomp nachgesehen und dieser Eintrag ist nicht vorhanden. Darf WorkClock es erneut versuchen?	J’ai vérifié dans Rompslomp : cette entrée n’y figure pas. Autorisez-vous WorkClock à réessayer ?	He comprobado Rompslomp y esta entrada no aparece. ¿Permites que WorkClock vuelva a intentarlo?
+API token saved	API-token opgeslagen	API-Token gespeichert	Jeton API enregistré	Token API guardado
+Token saved	Token opgeslagen	Token gespeichert	Jeton enregistré	Token guardado
+Break time is deducted proportionally across project segments. The original clock interval stays in the description.	Pauzes worden naar verhouding over de projectsegmenten verdeeld en afgetrokken. De oorspronkelijke tijden blijven in de omschrijving staan.	Pausen werden anteilig auf die Projektabschnitte verteilt und abgezogen. Die ursprünglichen Uhrzeiten bleiben in der Beschreibung erhalten.	Les pauses sont réparties proportionnellement entre les segments de projet et déduites. Les horaires d’origine restent dans la description.	Las pausas se reparten proporcionalmente entre los segmentos del proyecto y se descuentan. El horario original permanece en la descripción.
