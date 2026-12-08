@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.provider.DocumentsContract
+import java.util.ArrayDeque
 import java.util.concurrent.Executors
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -23,12 +24,13 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var pendingBackup: String? = null
     private val backupExecutor = Executors.newSingleThreadExecutor()
-    private val rompslompExecutor = Executors.newSingleThreadExecutor()
     private var pageReady = false
     private var screenVisible = false
     private var lastNativeFix: JSONObject? = null
+    private val pendingRompslompScripts = ArrayDeque<String>()
     private lateinit var foregroundLocator: ForegroundLocator
     private lateinit var updater: WorkClockUpdater
+    private lateinit var rompslompApi: RompslompApi
 
     companion object {
         private const val LOCAL_ORIGIN = "https://appassets.androidplatform.net"
@@ -45,6 +47,13 @@ class MainActivity : Activity() {
         window.statusBarColor = android.graphics.Color.rgb(7, 11, 15)
         window.navigationBarColor = android.graphics.Color.rgb(7, 11, 15)
         updater = WorkClockUpdater(this) { info -> sendToPage("__WorkClockUpdateStatus", info) }
+        rompslompApi = RompslompApi(applicationContext) { requestId, status, response, error ->
+            runOnUiThread {
+                val script = "window.__WorkClockRompslompResult?.(${JSONObject.quote(requestId)},$status,${JSONObject.quote(response)},${JSONObject.quote(error ?: "")});"
+                if (pageReady && ::webView.isInitialized) webView.evaluateJavascript(script, null)
+                else pendingRompslompScripts.addLast(script)
+            }
+        }
         foregroundLocator = ForegroundLocator(this,
             { fix ->
                 lastNativeFix = fix
@@ -79,6 +88,9 @@ class MainActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 pageReady = url.startsWith("$LOCAL_ORIGIN/assets/")
+                while (pageReady && pendingRompslompScripts.isNotEmpty()) {
+                    webView.evaluateJavascript(pendingRompslompScripts.removeFirst(), null)
+                }
                 webView.evaluateJavascript("window.WorkClockI18n?.syncNative?.();window.__WorkClockAppResume?.();", null)
                 lastNativeFix?.let { sendToPage("__WorkClockNativeLocation", it) }
             }
@@ -226,6 +238,11 @@ class MainActivity : Activity() {
             runOnUiThread { WorkClockLocale.setPreference(applicationContext, value) }
         }
         @JavascriptInterface fun appVersion(): String = updater.appVersion()
+        @JavascriptInterface fun rompslompHasToken(): Boolean = rompslompApi.hasToken()
+        @JavascriptInterface fun rompslompSaveToken(token: String): Boolean = rompslompApi.saveToken(token)
+        @JavascriptInterface fun rompslompClearToken() = rompslompApi.clearToken()
+        @JavascriptInterface fun rompslompRequest(requestId: String, method: String, path: String, body: String) =
+            rompslompApi.request(requestId, method, path, body)
         @JavascriptInterface fun checkForUpdates() {
             runOnUiThread { updater.beginCheck() }
         }
@@ -236,33 +253,6 @@ class MainActivity : Activity() {
             GeoManager.syncPlaces(applicationContext, json)
 
         @JavascriptInterface fun getEvents(): String = EventStore.read(applicationContext)
-
-        @JavascriptInterface fun rompslompHasToken(): Boolean =
-            RompslompCredentials.hasToken(applicationContext)
-
-        @JavascriptInterface fun rompslompSetToken(token: String): Boolean =
-            RompslompCredentials.save(applicationContext, token)
-
-        @JavascriptInterface fun rompslompClearToken() =
-            RompslompCredentials.clear(applicationContext)
-
-        @JavascriptInterface fun rompslompRequest(
-            requestId: String, method: String, path: String, bodyJson: String
-        ) {
-            if (!Regex("[A-Za-z0-9_-]{1,100}").matches(requestId)) return
-            if (bodyJson.length > 100_000) return
-            rompslompExecutor.execute {
-                val result = RompslompApi.request(applicationContext, method, path, bodyJson)
-                runOnUiThread {
-                    if (pageReady && ::webView.isInitialized) {
-                        webView.evaluateJavascript(
-                            "window.__WorkClockRompslompResponse?.(${JSONObject.quote(requestId)}, ${result});",
-                            null
-                        )
-                    }
-                }
-            }
-        }
 
         @JavascriptInterface fun acknowledgeEvent(id: String) =
             EventStore.acknowledge(applicationContext, id)
@@ -440,7 +430,7 @@ class MainActivity : Activity() {
         webView.removeJavascriptInterface("WorkClockAndroid")
         webView.destroy()
         backupExecutor.shutdown()
-        rompslompExecutor.shutdown()
+        if (::rompslompApi.isInitialized) rompslompApi.shutdown()
         super.onDestroy()
     }
 }

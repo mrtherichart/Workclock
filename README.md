@@ -4,6 +4,8 @@ WorkClock is an Android app for recording working hours and travel kilometres. I
 
 You can enter hours yourself or use saved locations for arrival and departure reminders. Location reminders suggest times; you still review and confirm your workday.
 
+The **Export** tab can connect to Rompslomp, link each WorkClock project to a Rompslomp customer, and export selected confirmed hours. It supports whole-week ranges, nearest-quarter duration rounding, proportional break allocation, and an export history. The personal API token is encrypted with Android Keystore and excluded from Android backups; project links and export history remain in the normal WorkClock backup. Rompslomp project IDs are not sent because project management is not exposed by the published API, so hours are created against the selected customer without a project.
+
 ## Install
 
 Download the latest signed APK from [Releases](https://github.com/mrtherichart/Workclock/releases/latest).
@@ -20,21 +22,6 @@ The [Wiki](https://github.com/mrtherichart/Workclock/wiki) covers the usual jobs
 - [Fill in a weekly work slip](https://github.com/mrtherichart/Workclock/wiki/Weeks)
 - [Back up your records](https://github.com/mrtherichart/Workclock/wiki/Backups)
 
-## Rompslomp export
-
-The Export tab can connect to a Rompslomp administration with a personal API token,
-load its customers and link each WorkClock project to a customer. Confirmed work
-segments are exported as Rompslomp hour entries with the customer ID and no project
-ID, so a project can be assigned later in Rompslomp. Break time is deducted proportionally
-from each segment; the original clock interval and WorkClock project name remain in the
-hour description.
-
-WorkClock stores export IDs and fingerprints to avoid sending the same segment twice
-and to update an existing Rompslomp hour when a recorded segment changes. Ambiguous
-network results are held for manual checking before a retry. The API token is encrypted
-with Android Keystore and excluded from Android backup; customer links and export history
-are included in the normal WorkClock data backup.
-
 ## Language support
 
 WorkClock supports English, Dutch, German, French and Spanish. Open **Settings → Language**
@@ -49,7 +36,7 @@ To modify translations, edit `tools/translation-strings.tsv` and run
 WebView bundle, and localized Android notification resources. Business records
 (project/location names and backup data) are never translated.
 
-Run `node tests/i18n.test.cjs` to verify dictionary completeness and language switching.
+Run `node tests/i18n.test.cjs` to verify dictionary completeness and language switching. Run `node tests/rompslomp-export.test.cjs` to verify week selection, quarter-hour rounding, proportional break allocation and client-group checkbox state.
 
 ## Building
 

@@ -136,65 +136,6 @@
       </div>
     </section>
 
-    <section class="view" data-view="export" id="viewExport">
-      <div class="viewTitle"><h1>Export</h1><p>Send confirmed work hours to your administration.</p></div>
-
-      <details class="exportProvider" id="rompslompDetails" open>
-        <summary><span>Rompslomp</span><span class="providerState" id="rompslompBadge">Not connected</span></summary>
-        <div class="exportProviderBody">
-          <div id="rompslompConnectPanel">
-            <p class="exportIntro">Connect your Rompslomp administration with a personal API token. The token stays encrypted on this device.</p>
-            <label for="rompslompToken">Rompslomp API token</label>
-            <input id="rompslompToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your API token">
-            <button class="btn primary" id="rompslompConnect" type="button" style="width:100%;margin-top:9px">Connect and load customers</button>
-            <div class="notice" id="rompslompConnectionStatus">Create a token in Rompslomp under My account → My API tokens.</div>
-          </div>
-
-          <div id="rompslompConnectedPanel" class="hidden">
-            <div class="exportConnectedLine"><span class="connectionDot"></span><strong>API token saved</strong><button class="btn small" id="rompslompDisconnect" type="button">Disconnect</button></div>
-            <label for="rompslompCompany">Administration</label>
-            <select id="rompslompCompany"><option value="">Load administrations first</option></select>
-            <div class="buttonRow" style="margin-top:8px">
-              <button class="btn small" id="rompslompLoadCompanies" type="button">Refresh administrations</button>
-              <button class="btn small" id="rompslompRefreshCustomers" type="button">Refresh customers</button>
-            </div>
-            <div class="notice" id="rompslompSyncStatus">Customers have not been loaded yet.</div>
-
-            <div class="exportSubsection">
-              <div class="sectionHead"><h2>Project links</h2><span class="hint">WorkClock → customer</span></div>
-              <p class="exportIntro">Choose which Rompslomp customer belongs to each WorkClock project. Rompslomp projects are not created by this API connection; hours are sent without a project and can be assigned later in Rompslomp.</p>
-              <div id="rompslompMappings"></div>
-            </div>
-
-            <div class="exportSubsection">
-              <div class="sectionHead"><h2>Export hours</h2><span class="hint">Confirmed days only</span></div>
-              <p class="exportIntro">Break time is deducted proportionally across project segments. The original clock interval stays in the description.</p>
-              <label for="rompslompPeriod">Period</label>
-              <select id="rompslompPeriod">
-                <option value="this-month">This month</option>
-                <option value="last-month">Previous month</option>
-                <option value="this-week">This week</option>
-                <option value="last-week">Previous week</option>
-                <option value="custom">Custom dates</option>
-              </select>
-              <div class="grid2">
-                <div><label for="rompslompFrom">From</label><input id="rompslompFrom" type="date"></div>
-                <div><label for="rompslompTo">To</label><input id="rompslompTo" type="date"></div>
-              </div>
-              <div id="rompslompPreview" class="exportPreview"></div>
-              <button class="btn primary" id="rompslompExportButton" type="button" style="width:100%;margin-top:12px" disabled>Export hours to Rompslomp</button>
-              <div class="notice" id="rompslompExportStatus">Choose a period to preview the hours.</div>
-            </div>
-
-            <div class="exportSubsection">
-              <div class="sectionHead"><h2>Export history</h2><span class="hint" id="rompslompHistoryCount">0 records</span></div>
-              <div id="rompslompExportHistory" class="exportHistory"></div>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
     <section class="view" data-view="places" id="viewPlaces">
       <div class="viewTitle"><h1>Places</h1><p>Homes and workplaces used for arrival detection and road-distance calculation.</p></div>
       <div id="rhythmPlacesHint" class="rhythmPlacesHint hidden">Save your current position here, or enter a place manually. You can add others later.</div>
@@ -220,6 +161,75 @@
         <div class="buttonRow" style="margin-top:10px"><button class="btn" id="fillCurrentLocation">Use current GPS</button><button class="btn primary" id="saveLocation">Add location</button><button class="btn" id="cancelLocationEdit">Cancel edit</button></div>
         <div class="notice" id="locationEditorMessage">You can add any number of homes and workplaces.</div>
       </section>
+    </section>
+
+    <section class="view" data-view="export" id="viewExport">
+      <div class="viewTitle"><h1>Export</h1><p>Send confirmed work hours to your Rompslomp administration.</p></div>
+      <details class="exportProvider" id="rompslompProvider" open>
+        <summary><span class="exportProviderTitle">Rompslomp</span><span id="rompslompConnectionBadge" class="exportStatus">Not connected</span></summary>
+        <div class="exportProviderBody">
+          <section class="exportConnection">
+            <div class="exportSectionIntro"><h2>Connection</h2><p>Use a personal API token from Mijn account → Mijn API tokens in Rompslomp.</p></div>
+            <label for="rompslompTokenInput">Personal API token</label>
+            <input id="rompslompTokenInput" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your Rompslomp token">
+            <div class="exportButtonRow">
+              <button type="button" class="btn primary" id="rompslompSaveToken">Save token</button>
+              <button type="button" class="btn" id="rompslompTestConnection">Test connection</button>
+              <button type="button" class="btn dangerText" id="rompslompDisconnect">Disconnect</button>
+            </div>
+            <div class="exportHelp">Required token scopes: <code>public</code>, <code>manage:contacts</code> and <code>manage:hours</code>. The token is stored encrypted by Android and is not included in WorkClock backups.</div>
+            <div class="notice" id="rompslompConnectionMessage" role="status" aria-live="polite">Enter your API token to connect.</div>
+            <div id="rompslompCompanyWrap" class="hidden">
+              <label for="rompslompCompanySelect">Rompslomp administration</label>
+              <select id="rompslompCompanySelect"><option value="">Choose administration</option></select>
+            </div>
+          </section>
+
+          <details class="exportSection" id="rompslompProjectsSection">
+            <summary><span>Project links</span><span class="exportSectionHint" id="rompslompMappingCount">0 linked</span></summary>
+            <div class="exportSectionBody">
+              <p>Select one WorkClock project, then link it to a Rompslomp customer. Only the selected project is shown here, not a growing list.</p>
+              <label for="rompslompProjectSelect">WorkClock project</label>
+              <select id="rompslompProjectSelect"><option value="">Choose project</option></select>
+              <label for="rompslompCustomerSelect">Rompslomp customer</label>
+              <select id="rompslompCustomerSelect" disabled><option value="">Choose customer</option></select>
+              <div id="rompslompCurrentMapping" class="exportCurrentMapping hidden"></div>
+              <div class="exportButtonRow">
+                <button type="button" class="btn primary" id="rompslompSaveMapping" disabled>Save customer link</button>
+                <button type="button" class="btn" id="rompslompRemoveMapping" disabled>Remove link</button>
+              </div>
+              <div class="exportHelp">Rompslomp projects are not available through the published API. WorkClock links its project to a customer; you can assign a Rompslomp project to the hours later inside Rompslomp.</div>
+              <div class="notice" id="rompslompMappingMessage" role="status" aria-live="polite">Choose a project to view or change its customer link.</div>
+            </div>
+          </details>
+
+          <details class="exportSection" id="rompslompHoursSection" open>
+            <summary><span>Hours export</span><span class="exportSectionHint" id="rompslompPendingCount">—</span></summary>
+            <div class="exportSectionBody">
+              <p>Only confirmed workdays are included. Breaks are divided proportionally between project sections.</p>
+              <div class="exportWeekRange">
+                <div><label for="rompslompWeekFrom">From week</label><input id="rompslompWeekFrom" type="week"></div>
+                <div><label for="rompslompWeekTo">Through week</label><input id="rompslompWeekTo" type="week"></div>
+              </div>
+              <div class="exportQuickWeeks">
+                <button type="button" class="btn small" id="rompslompThisWeek">This week</button>
+                <button type="button" class="btn small" id="rompslompPreviousWeek">Previous week</button>
+                <button type="button" class="btn small" id="rompslompNextWeek">Next week</button>
+              </div>
+              <label class="exportCheckRow" for="rompslompRoundQuarter"><input type="checkbox" id="rompslompRoundQuarter" checked><span>Round exported duration to nearest 15 minutes</span></label>
+              <div class="exportTotals" id="rompslompExportTotals">No hours in this period.</div>
+              <div id="rompslompHoursList" class="exportHoursList"><div class="meta">Connect Rompslomp and choose an administration first.</div></div>
+              <div class="notice" id="rompslompHoursMessage" role="status" aria-live="polite">Unexported hours are selected by default.</div>
+              <button type="button" class="btn primary exportMainButton" id="rompslompExportSelected" disabled>Export selected hours</button>
+            </div>
+          </details>
+
+          <details class="exportSection" id="rompslompHistorySection">
+            <summary><span>Export history</span><span class="exportSectionHint" id="rompslompHistoryCount">0 records</span></summary>
+            <div class="exportSectionBody"><div id="rompslompHistoryList" class="exportHistoryList"><div class="meta">No exports yet.</div></div></div>
+          </details>
+        </div>
+      </details>
     </section>
 
     <section class="view" data-view="settings" id="viewSettings">
@@ -325,8 +335,8 @@
 <div class="modalBack" id="projectModal"><div class="modal"><h3 id="projectModalTitle">Name project</h3><p id="projectModalText"></p><label>Project</label><input id="projectModalInput" autocomplete="off" placeholder="Type or choose a previous project"><div id="projectPickerList" class="projectPickerList hidden" role="listbox"></div><div class="modalButtons"><button class="btn" id="cancelProjectModal">Cancel</button><button class="btn primary" id="saveProjectModal">Save project</button></div><div class="notice" id="projectModalMessage">The timestamp is already held while this dialog is open.</div></div></div>
 <script src="./i18n-catalog.js"></script>
 <script src="./i18n.js"></script>
-<script src="./rompslomp-export.js"></script>
 <script src="./app.js"></script>
+<script src="./rompslomp-export.js"></script>
 <script src="./navigation.js"></script>
 </body>
 </html>

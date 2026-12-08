@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <exclude domain="sharedpref" path="rompslomp_secure.xml" />
+    <exclude domain="sharedpref" path="workclock_rompslomp_secrets.xml" />
 </full-backup-content>

@@ -21,7 +21,8 @@ jobs:
           command -v google-chrome || command -v google-chrome-stable || command -v chromium
       - name: Check documentation links and screenshots
         run: node tests/docs-check.cjs
-      - name: Test the Android-only HTML in headless Chromium
+      - name: Test export calculations and the Android-only HTML in headless Chromium
         run: |
+          node tests/rompslomp-export.test.cjs
           node tests/linux-ui-smoke.cjs
           node tests/linux-ui-smoke.cjs --first-run

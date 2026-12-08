@@ -44,8 +44,8 @@
     saveFolderBackup:json=>calls.push(["saveFolderBackup",json]),
     openPlaceOnMap:id=>calls.push(["openPlaceOnMap",id]),
     rompslompHasToken:()=>false,
-    rompslompSetToken:token=>!!token,
-    rompslompClearToken:()=>{},
+    rompslompSaveToken:()=>true,
+    rompslompClearToken:()=>calls.push(["rompslompClearToken"]),
     rompslompRequest:(id,method,path,body)=>calls.push(["rompslompRequest",id,method,path,body])
   };
   const errors=[];
@@ -70,13 +70,6 @@
         const settings=document.querySelector('.navBtn[data-target="settings"]');
         settings.click();
         assert(document.getElementById("restoreSnapshot"),"Safety snapshot restore is missing");
-        const exportTab=document.querySelector('.navBtn[data-target="export"]');
-        assert(exportTab,"Export navigation is missing");
-        exportTab.click();
-        assert(document.getElementById("viewExport").classList.contains("active"),"Export view did not open");
-        assert(document.getElementById("rompslompDetails").open,"Rompslomp integration should be visible when Export opens");
-        assert(document.getElementById("rompslompExportButton").disabled,"Export must stay disabled until a customer connection is configured");
-        assert(document.getElementById("rompslompMappings").textContent.includes("Load customers"),"Project mapping setup guidance is missing");
         const history=document.querySelector('.navBtn[data-target="history"]');
         assert(history,"History navigation is missing");
         history.click();
@@ -112,6 +105,20 @@
         assert(document.getElementById("weekHeading").textContent===before,"Next-week control failed");
         document.getElementById("historyShowDays").click();
         assert(!document.getElementById("historyDaysPanel").classList.contains("hidden"),"Day view did not open");
+        const exportNav=document.querySelector('.navBtn[data-target="export"]');
+        assert(exportNav,"Export navigation is missing");
+        exportNav.click();
+        assert(document.getElementById("viewExport").classList.contains("active"),"Export view did not open");
+        assert(document.getElementById("rompslompProjectsSection").open===false,"Project links should start collapsed");
+        assert(document.getElementById("rompslompHoursSection").open===true,"Hours export should be immediately available");
+        assert(document.getElementById("rompslompHistorySection").open===false,"Export history should start collapsed");
+        assert(document.getElementById("rompslompRoundQuarter").checked,"Quarter-hour rounding must default on");
+        assert(document.getElementById("rompslompWeekFrom").type==="week"&&document.getElementById("rompslompWeekTo").type==="week","Export period must use week selectors");
+        document.getElementById("rompslompProjectsSection").open=true;
+        assert(document.getElementById("rompslompHoursSection").open,"Opening project links must not collapse hours export");
+        assert([...document.getElementById("rompslompProjectSelect").options].some(o=>o.textContent.includes("Linux test project")),"WorkClock project picker is not populated");
+        assert(document.getElementById("rompslompCustomerSelect").disabled,"Customer selection should wait for a Rompslomp connection");
+        assert(!document.getElementById("rompslompRidesSection"),"Rides export should remain out of this release");
         assert(!errors.length,errors.join("; "));
         document.body.dataset.linuxSmoke="pass";
         document.body.dataset.linuxSmokeNote="running-day attention, inline week editing, map arrow, week totals and navigation";
