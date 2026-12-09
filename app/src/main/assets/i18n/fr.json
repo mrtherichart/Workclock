@@ -511,5 +511,7 @@
   "legacy.work_hours.fdb5e96": "Heures de travail",
   "legacy.select_at_least_one_hour_to_export.3008a24": "Sélectionnez au moins une heure à exporter.",
   "legacy.connected.c2f9b7b": "Connecté",
-  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Cette administration n’autorise pas l’autorisation manage:hours du jeton."
+  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Cette administration n’autorise pas l’autorisation manage:hours du jeton.",
+  "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "Le jeton API collé contient des espaces ou est trop long. Il n’a pas été effacé.",
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Le jeton API n’a pas pu être stocké de manière sécurisée sur cet appareil. Il est toujours dans le champ ; ne fermez pas cet écran avant de réessayer."
 }

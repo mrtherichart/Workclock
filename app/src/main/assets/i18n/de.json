@@ -511,5 +511,7 @@
   "legacy.work_hours.fdb5e96": "Arbeitsstunden",
   "legacy.select_at_least_one_hour_to_export.3008a24": "Wähle mindestens eine Stunde zum Exportieren aus.",
   "legacy.connected.c2f9b7b": "Verbunden",
-  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Diese Verwaltung erlaubt den manage:hours-Tokenbereich nicht."
+  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Diese Verwaltung erlaubt den manage:hours-Tokenbereich nicht.",
+  "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "Das eingefügte API-Token enthält Leerzeichen oder ist zu lang. Es wurde nicht gelöscht.",
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Das API-Token konnte auf diesem Gerät nicht sicher gespeichert werden. Es steht noch im Feld; schließe diesen Bildschirm nicht, bevor du es erneut versuchst."
 }

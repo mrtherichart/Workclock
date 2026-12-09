@@ -449,17 +449,29 @@
     renderHistory();
   }
 
-  async function saveToken() {
-    const token = $("#rompslompTokenInput").value.trim();
-    if (!token) {
-      showMessage("#rompslompConnectionMessage", t("Paste a personal API token first."), "bad");
-      return;
-    }
+  function persistTokenInput(input, nativeBridge) {
+    const token = String(input?.value || "").trim();
+    if (!token) return { saved: false, reason: "empty" };
+    if (token.length > 4096 || /\s/.test(token)) return { saved: false, reason: "format" };
     let saved = false;
-    try { saved = !!bridge?.rompslompSaveToken?.(token); } catch (_) { saved = false; }
-    $("#rompslompTokenInput").value = "";
-    if (!saved) {
-      showMessage("#rompslompConnectionMessage", t("The API token could not be stored securely on this device."), "bad");
+    try { saved = !!nativeBridge?.rompslompSaveToken?.(token); } catch (_) { saved = false; }
+    if (!saved) return { saved: false, reason: "storage" };
+    // Never clear the only copy of a newly pasted key until Android confirms
+    // that it has been durably stored and can decrypt it again.
+    input.value = "";
+    return { saved: true };
+  }
+
+  async function saveToken() {
+    const input = $("#rompslompTokenInput");
+    const result = persistTokenInput(input, bridge);
+    if (!result.saved) {
+      const message = result.reason === "empty"
+        ? t("Paste a personal API token first.")
+        : result.reason === "format"
+          ? t("The pasted API token contains whitespace or is too long. It has not been cleared.")
+          : t("The API token could not be stored securely on this device. Your token is still in the field; do not close this screen before trying again.");
+      showMessage("#rompslompConnectionMessage", message, "bad");
       return;
     }
     connected = true;
@@ -605,7 +617,7 @@
     if (connected) connectAndLoad();
   }
 
-  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundToQuarter, allocateBreakMinutes, parentState });
+  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundToQuarter, allocateBreakMinutes, parentState, persistTokenInput });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

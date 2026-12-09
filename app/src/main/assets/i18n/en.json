@@ -511,5 +511,7 @@
   "legacy.work_hours.fdb5e96": "Work hours",
   "legacy.select_at_least_one_hour_to_export.3008a24": "Select at least one hour to export.",
   "legacy.connected.c2f9b7b": "Connected",
-  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "This administration does not allow the manage:hours token scope."
+  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "This administration does not allow the manage:hours token scope.",
+  "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "The pasted API token contains whitespace or is too long. It has not been cleared.",
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "The API token could not be stored securely on this device. Your token is still in the field; do not close this screen before trying again."
 }

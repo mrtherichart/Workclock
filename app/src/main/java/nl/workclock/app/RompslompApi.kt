@@ -31,29 +31,38 @@ class RompslompApi(
         private const val MAX_BODY_BYTES = 2 * 1024 * 1024
     }
 
-    fun hasToken(): Boolean = !preferences.getString("ciphertext", null).isNullOrBlank() &&
-        !preferences.getString("iv", null).isNullOrBlank()
+    @Synchronized
+    fun hasToken(): Boolean = readToken() != null
 
     @Synchronized
     fun saveToken(rawToken: String): Boolean {
         val token = rawToken.trim()
-        if (token.length !in 20..4096 || token.any { it.isWhitespace() }) return false
+        // Do not guess a minimum token length: let Rompslomp validate the credential.
+        if (token.isEmpty() || token.length > 4096 || token.any { it.isWhitespace() }) return false
         return try {
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.ENCRYPT_MODE, secretKey())
             val encrypted = cipher.doFinal(token.toByteArray(Charsets.UTF_8))
-            preferences.edit()
+            val persisted = preferences.edit()
                 .putString("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
                 .putString("ciphertext", Base64.encodeToString(encrypted, Base64.NO_WRAP))
-                .apply()
-            true
+                .commit()
+            // A successful encryption is not enough: verify durable storage and decryption
+            // before telling the UI it is safe to clear the pasted token.
+            persisted && readToken() == token
         } catch (_: Exception) {
             false
         }
     }
 
+    @Synchronized
     fun clearToken() {
-        preferences.edit().clear().apply()
+        preferences.edit().clear().commit()
+        try {
+            KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(KEY_ALIAS)
+        } catch (_: Exception) {
+            // Clearing the stored ciphertext is sufficient to disconnect if key deletion fails.
+        }
     }
 
     fun shutdown() {

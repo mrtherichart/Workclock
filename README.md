@@ -4,7 +4,7 @@ WorkClock is an Android app for recording working hours and travel kilometres. I
 
 You can enter hours yourself or use saved locations for arrival and departure reminders. Location reminders suggest times; you still review and confirm your workday.
 
-The **Export** tab can connect to Rompslomp, link each WorkClock project to a Rompslomp customer, and export selected confirmed hours. It supports whole-week ranges, nearest-quarter duration rounding, proportional break allocation, and an export history. The personal API token is encrypted with Android Keystore and excluded from Android backups; project links and export history remain in the normal WorkClock backup. Rompslomp project IDs are not sent because project management is not exposed by the published API, so hours are created against the selected customer without a project.
+The **Export** tab can connect to Rompslomp, link each WorkClock project to a Rompslomp customer, and export selected confirmed hours. It supports whole-week ranges, nearest-quarter duration rounding, proportional break allocation, and an export history. The personal API token is encrypted with Android Keystore and excluded from Android backups. WorkClock verifies that the encrypted token can be read back before clearing the input; if secure storage fails, the pasted token remains in the field. Project links and export history remain in the normal WorkClock backup. Rompslomp project IDs are not sent because project management is not exposed by the published API, so hours are created against the selected customer without a project.
 
 ## Install
 

@@ -511,5 +511,7 @@
   "legacy.work_hours.fdb5e96": "Werkuren",
   "legacy.select_at_least_one_hour_to_export.3008a24": "Selecteer minstens één uur om te exporteren.",
   "legacy.connected.c2f9b7b": "Verbonden",
-  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Deze administratie staat het manage:hours-tokenrecht niet toe."
+  "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Deze administratie staat het manage:hours-tokenrecht niet toe.",
+  "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "De geplakte API-token bevat witruimte of is te lang. De invoer is niet gewist.",
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "De API-token kon niet veilig op dit toestel worden opgeslagen. Je token staat nog in het veld; sluit dit scherm niet voordat je het opnieuw probeert."
 }
