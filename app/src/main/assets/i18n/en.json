@@ -513,5 +513,17 @@
   "legacy.connected.c2f9b7b": "Connected",
   "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "This administration does not allow the manage:hours token scope.",
   "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "The pasted API token contains whitespace or is too long. It has not been cleared.",
-  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "The API token could not be stored securely on this device. Your token is still in the field; do not close this screen before trying again."
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "The API token could not be stored securely on this device. Your token is still in the field; do not close this screen before trying again.",
+  "legacy.the_pasted_api_token_contains_spaces_or_is_too_lo.82e9f7c": "The pasted API token contains spaces or is too long. Check that you copied the whole token; it has not been cleared.",
+  "legacy.android_secure_storage_could_not_be_opened_restar.f742f04": "Android secure storage could not be opened. Restart WorkClock and try again. Your token is still in the field.",
+  "legacy.workclock_could_not_create_a_secure_key_on_this_d.98ddc84": "WorkClock could not create a secure key on this device. Unlock your phone, restart WorkClock and try again.",
+  "legacy.the_phone_s_saved_security_key_is_no_longer_valid.232cad0": "The phone's saved security key is no longer valid. Disconnect Rompslomp, then enter your token again to create a new key.",
+  "legacy.your_phone_needs_to_be_unlocked_before_this_token.c36ad99": "Your phone needs to be unlocked before this token can be saved. Unlock it and try again.",
+  "legacy.android_could_not_use_the_saved_security_key_rest.82dd72e": "Android could not use the saved security key. Restart your phone and try again.",
+  "legacy.workclock_could_not_prepare_secure_encryption_on.ca05eb4": "WorkClock could not prepare secure encryption on this device. Restart WorkClock and try again.",
+  "legacy.workclock_could_not_encrypt_the_token_nothing_was.cbde494": "WorkClock could not encrypt the token. Nothing was saved; please try again.",
+  "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android could not save the encrypted token to app storage. Check that your phone has enough free space and try again.",
+  "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "The token was saved, but WorkClock could not verify it. Please try saving it again; it has not been accepted.",
+  "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "The saved token could not be opened because its security key is missing or damaged. Disconnect Rompslomp and save the token again.",
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Something went wrong while saving the token. It has not been cleared; please try again."
 }

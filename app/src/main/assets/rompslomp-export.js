@@ -449,13 +449,38 @@
     renderHistory();
   }
 
+  const TOKEN_SAVE_MESSAGES = Object.freeze({
+    "RSP-001": "Paste a personal API token first.",
+    "RSP-002": "The pasted API token contains spaces or is too long. Check that you copied the whole token; it has not been cleared.",
+    "RSP-101": "Android secure storage could not be opened. Restart WorkClock and try again. Your token is still in the field.",
+    "RSP-102": "WorkClock could not create a secure key on this device. Unlock your phone, restart WorkClock and try again.",
+    "RSP-103": "The phone's saved security key is no longer valid. Disconnect Rompslomp, then enter your token again to create a new key.",
+    "RSP-104": "Your phone needs to be unlocked before this token can be saved. Unlock it and try again.",
+    "RSP-105": "Android could not use the saved security key. Restart your phone and try again.",
+    "RSP-106": "WorkClock could not prepare secure encryption on this device. Restart WorkClock and try again.",
+    "RSP-107": "WorkClock could not encrypt the token. Nothing was saved; please try again.",
+    "RSP-108": "Android could not save the encrypted token to app storage. Check that your phone has enough free space and try again.",
+    "RSP-109": "The token was saved, but WorkClock could not verify it. Please try saving it again; it has not been accepted.",
+    "RSP-110": "The saved token could not be opened because its security key is missing or damaged. Disconnect Rompslomp and save the token again.",
+    "RSP-199": "Something went wrong while saving the token. It has not been cleared; please try again."
+  });
+
+  function tokenSaveMessage(code) {
+    const key = TOKEN_SAVE_MESSAGES[code] || TOKEN_SAVE_MESSAGES["RSP-199"];
+    return `[${code || "RSP-199"}] ${t(key)}`;
+  }
+
   function persistTokenInput(input, nativeBridge) {
     const token = String(input?.value || "").trim();
-    if (!token) return { saved: false, reason: "empty" };
-    if (token.length > 4096 || /\s/.test(token)) return { saved: false, reason: "format" };
-    let saved = false;
-    try { saved = !!nativeBridge?.rompslompSaveToken?.(token); } catch (_) { saved = false; }
-    if (!saved) return { saved: false, reason: "storage" };
+    if (!token) return { saved: false, code: "RSP-001" };
+    if (token.length > 4096 || /\s/.test(token)) return { saved: false, code: "RSP-002" };
+    let resultCode = "RSP-199";
+    try {
+      resultCode = String(nativeBridge?.rompslompSaveToken?.(token) || "RSP-199");
+    } catch (_) {
+      resultCode = "RSP-199";
+    }
+    if (resultCode !== "OK") return { saved: false, code: resultCode };
     // Never clear the only copy of a newly pasted key until Android confirms
     // that it has been durably stored and can decrypt it again.
     input.value = "";
@@ -466,12 +491,7 @@
     const input = $("#rompslompTokenInput");
     const result = persistTokenInput(input, bridge);
     if (!result.saved) {
-      const message = result.reason === "empty"
-        ? t("Paste a personal API token first.")
-        : result.reason === "format"
-          ? t("The pasted API token contains whitespace or is too long. It has not been cleared.")
-          : t("The API token could not be stored securely on this device. Your token is still in the field; do not close this screen before trying again.");
-      showMessage("#rompslompConnectionMessage", message, "bad");
+      showMessage("#rompslompConnectionMessage", tokenSaveMessage(result.code), "bad");
       return;
     }
     connected = true;
@@ -617,7 +637,7 @@
     if (connected) connectAndLoad();
   }
 
-  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundToQuarter, allocateBreakMinutes, parentState, persistTokenInput });
+  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundToQuarter, allocateBreakMinutes, parentState, persistTokenInput, tokenSaveMessage, TOKEN_SAVE_MESSAGES });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

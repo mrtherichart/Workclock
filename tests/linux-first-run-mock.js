@@ -32,7 +32,7 @@
     saveFolderBackup:()=>{},
     openPlaceOnMap:()=>{},
     rompslompHasToken:()=>false,
-    rompslompSaveToken:()=>true,
+    rompslompSaveToken:()=>"OK",
     rompslompClearToken:()=>{},
     rompslompRequest:()=>{}
   };

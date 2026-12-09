@@ -513,5 +513,17 @@
   "legacy.connected.c2f9b7b": "Connecté",
   "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Cette administration n’autorise pas l’autorisation manage:hours du jeton.",
   "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "Le jeton API collé contient des espaces ou est trop long. Il n’a pas été effacé.",
-  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Le jeton API n’a pas pu être stocké de manière sécurisée sur cet appareil. Il est toujours dans le champ ; ne fermez pas cet écran avant de réessayer."
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Le jeton API n’a pas pu être stocké de manière sécurisée sur cet appareil. Il est toujours dans le champ ; ne fermez pas cet écran avant de réessayer.",
+  "legacy.the_pasted_api_token_contains_spaces_or_is_too_lo.82e9f7c": "Le jeton API collé contient des espaces ou est trop long. Vérifiez que vous avez copié le jeton complet ; il n’a pas été effacé.",
+  "legacy.android_secure_storage_could_not_be_opened_restar.f742f04": "Le stockage sécurisé d’Android n’a pas pu être ouvert. Redémarrez WorkClock et réessayez. Votre jeton est toujours dans le champ.",
+  "legacy.workclock_could_not_create_a_secure_key_on_this_d.98ddc84": "WorkClock n’a pas pu créer de clé de sécurité sur cet appareil. Déverrouillez votre téléphone, redémarrez WorkClock et réessayez.",
+  "legacy.the_phone_s_saved_security_key_is_no_longer_valid.232cad0": "La clé de sécurité enregistrée sur votre téléphone n’est plus valide. Déconnectez Rompslomp, puis saisissez à nouveau votre jeton pour créer une nouvelle clé.",
+  "legacy.your_phone_needs_to_be_unlocked_before_this_token.c36ad99": "Votre téléphone doit être déverrouillé pour enregistrer ce jeton. Déverrouillez-le et réessayez.",
+  "legacy.android_could_not_use_the_saved_security_key_rest.82dd72e": "Android n’a pas pu utiliser la clé de sécurité enregistrée. Redémarrez votre téléphone et réessayez.",
+  "legacy.workclock_could_not_prepare_secure_encryption_on.ca05eb4": "WorkClock n’a pas pu préparer le chiffrement sécurisé sur cet appareil. Redémarrez WorkClock et réessayez.",
+  "legacy.workclock_could_not_encrypt_the_token_nothing_was.cbde494": "WorkClock n’a pas pu chiffrer le jeton. Rien n’a été enregistré ; veuillez réessayer.",
+  "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android n’a pas pu enregistrer le jeton chiffré dans le stockage de l’application. Vérifiez l’espace libre sur votre téléphone et réessayez.",
+  "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "Le jeton a été enregistré, mais WorkClock n’a pas pu le vérifier. Essayez de l’enregistrer à nouveau ; il n’a pas été validé.",
+  "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "Le jeton enregistré n’a pas pu être ouvert, car la clé de sécurité est absente ou endommagée. Déconnectez Rompslomp et enregistrez à nouveau le jeton.",
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Une erreur s’est produite lors de l’enregistrement du jeton. Le champ n’a pas été effacé ; veuillez réessayer."
 }

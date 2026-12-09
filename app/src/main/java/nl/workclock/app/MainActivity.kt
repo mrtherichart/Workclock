@@ -239,7 +239,7 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun appVersion(): String = updater.appVersion()
         @JavascriptInterface fun rompslompHasToken(): Boolean = rompslompApi.hasToken()
-        @JavascriptInterface fun rompslompSaveToken(token: String): Boolean = rompslompApi.saveToken(token)
+        @JavascriptInterface fun rompslompSaveToken(token: String): String = rompslompApi.saveToken(token)
         @JavascriptInterface fun rompslompClearToken() = rompslompApi.clearToken()
         @JavascriptInterface fun rompslompRequest(requestId: String, method: String, path: String, body: String) =
             rompslompApi.request(requestId, method, path, body)

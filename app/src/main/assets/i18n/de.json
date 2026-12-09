@@ -513,5 +513,17 @@
   "legacy.connected.c2f9b7b": "Verbunden",
   "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Diese Verwaltung erlaubt den manage:hours-Tokenbereich nicht.",
   "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "Das eingefügte API-Token enthält Leerzeichen oder ist zu lang. Es wurde nicht gelöscht.",
-  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Das API-Token konnte auf diesem Gerät nicht sicher gespeichert werden. Es steht noch im Feld; schließe diesen Bildschirm nicht, bevor du es erneut versuchst."
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "Das API-Token konnte auf diesem Gerät nicht sicher gespeichert werden. Es steht noch im Feld; schließe diesen Bildschirm nicht, bevor du es erneut versuchst.",
+  "legacy.the_pasted_api_token_contains_spaces_or_is_too_lo.82e9f7c": "Das eingefügte API-Token enthält Leerzeichen oder ist zu lang. Prüfe, ob du das vollständige Token kopiert hast; es wurde nicht gelöscht.",
+  "legacy.android_secure_storage_could_not_be_opened_restar.f742f04": "Der sichere Android-Speicher konnte nicht geöffnet werden. Starte WorkClock neu und versuche es erneut. Dein Token steht noch im Eingabefeld.",
+  "legacy.workclock_could_not_create_a_secure_key_on_this_d.98ddc84": "WorkClock konnte auf diesem Gerät keinen Sicherheitsschlüssel erstellen. Entsperre dein Telefon, starte WorkClock neu und versuche es erneut.",
+  "legacy.the_phone_s_saved_security_key_is_no_longer_valid.232cad0": "Der gespeicherte Sicherheitsschlüssel deines Telefons ist nicht mehr gültig. Trenne Rompslomp und gib dein Token erneut ein, um einen neuen Schlüssel zu erstellen.",
+  "legacy.your_phone_needs_to_be_unlocked_before_this_token.c36ad99": "Dein Telefon muss entsperrt sein, bevor dieses Token gespeichert werden kann. Entsperre es und versuche es erneut.",
+  "legacy.android_could_not_use_the_saved_security_key_rest.82dd72e": "Android konnte den gespeicherten Sicherheitsschlüssel nicht verwenden. Starte dein Telefon neu und versuche es erneut.",
+  "legacy.workclock_could_not_prepare_secure_encryption_on.ca05eb4": "WorkClock konnte die sichere Verschlüsselung auf diesem Gerät nicht vorbereiten. Starte WorkClock neu und versuche es erneut.",
+  "legacy.workclock_could_not_encrypt_the_token_nothing_was.cbde494": "WorkClock konnte das Token nicht verschlüsseln. Es wurde nichts gespeichert; bitte versuche es erneut.",
+  "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android konnte das verschlüsselte Token nicht im App-Speicher ablegen. Prüfe, ob auf deinem Telefon genügend Speicherplatz frei ist, und versuche es erneut.",
+  "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "Das Token wurde gespeichert, aber WorkClock konnte es nicht überprüfen. Speichere das Token erneut; die Verbindung wurde noch nicht bestätigt.",
+  "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "Das gespeicherte Token konnte nicht geöffnet werden, weil der Sicherheitsschlüssel fehlt oder beschädigt ist. Trenne Rompslomp und speichere das Token erneut.",
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Beim Speichern des Tokens ist etwas schiefgelaufen. Das Eingabefeld wurde nicht geleert; bitte versuche es erneut."
 }

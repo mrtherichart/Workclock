@@ -513,5 +513,17 @@
   "legacy.connected.c2f9b7b": "Verbonden",
   "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Deze administratie staat het manage:hours-tokenrecht niet toe.",
   "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "De geplakte API-token bevat witruimte of is te lang. De invoer is niet gewist.",
-  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "De API-token kon niet veilig op dit toestel worden opgeslagen. Je token staat nog in het veld; sluit dit scherm niet voordat je het opnieuw probeert."
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "De API-token kon niet veilig op dit toestel worden opgeslagen. Je token staat nog in het veld; sluit dit scherm niet voordat je het opnieuw probeert.",
+  "legacy.the_pasted_api_token_contains_spaces_or_is_too_lo.82e9f7c": "De geplakte API-token bevat spaties of is te lang. Controleer of je de volledige token hebt gekopieerd; de invoer is niet gewist.",
+  "legacy.android_secure_storage_could_not_be_opened_restar.f742f04": "De beveiligde opslag van Android kon niet worden geopend. Herstart WorkClock en probeer het opnieuw. Je token staat nog in het veld.",
+  "legacy.workclock_could_not_create_a_secure_key_on_this_d.98ddc84": "WorkClock kon geen beveiligingssleutel op dit toestel aanmaken. Ontgrendel je telefoon, herstart WorkClock en probeer het opnieuw.",
+  "legacy.the_phone_s_saved_security_key_is_no_longer_valid.232cad0": "De opgeslagen beveiligingssleutel van je telefoon is niet meer geldig. Koppel Rompslomp los en voer je token opnieuw in om een nieuwe sleutel aan te maken.",
+  "legacy.your_phone_needs_to_be_unlocked_before_this_token.c36ad99": "Je telefoon moet ontgrendeld zijn voordat deze token kan worden opgeslagen. Ontgrendel je telefoon en probeer het opnieuw.",
+  "legacy.android_could_not_use_the_saved_security_key_rest.82dd72e": "Android kon de opgeslagen beveiligingssleutel niet gebruiken. Herstart je telefoon en probeer het opnieuw.",
+  "legacy.workclock_could_not_prepare_secure_encryption_on.ca05eb4": "WorkClock kon de beveiligde versleuteling op dit toestel niet voorbereiden. Herstart WorkClock en probeer het opnieuw.",
+  "legacy.workclock_could_not_encrypt_the_token_nothing_was.cbde494": "WorkClock kon de token niet versleutelen. Er is niets opgeslagen; probeer het opnieuw.",
+  "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android kon de versleutelde token niet in de appopslag opslaan. Controleer of je telefoon genoeg vrije ruimte heeft en probeer het opnieuw.",
+  "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "De token is opgeslagen, maar WorkClock kon deze niet controleren. Sla de token opnieuw op; de verbinding is nog niet bevestigd.",
+  "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "De opgeslagen token kon niet worden geopend omdat de beveiligingssleutel ontbreekt of beschadigd is. Koppel Rompslomp los en sla de token opnieuw op.",
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Er ging iets mis bij het opslaan van de token. De invoer is niet gewist; probeer het opnieuw."
 }

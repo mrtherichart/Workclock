@@ -513,5 +513,17 @@
   "legacy.connected.c2f9b7b": "Conectado",
   "legacy.this_administration_does_not_allow_the_manage_hou.e462a0d": "Esta administración no permite el permiso manage:hours del token.",
   "legacy.the_pasted_api_token_contains_whitespace_or_is_to.c357f95": "El token API pegado contiene espacios o es demasiado largo. No se ha borrado.",
-  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "No se pudo guardar el token API de forma segura en este dispositivo. El token sigue en el campo; no cierres esta pantalla antes de volver a intentarlo."
+  "legacy.the_api_token_could_not_be_stored_securely_on_thi.0c9c8a0": "No se pudo guardar el token API de forma segura en este dispositivo. El token sigue en el campo; no cierres esta pantalla antes de volver a intentarlo.",
+  "legacy.the_pasted_api_token_contains_spaces_or_is_too_lo.82e9f7c": "El token API pegado contiene espacios o es demasiado largo. Comprueba que has copiado el token completo; no se ha borrado.",
+  "legacy.android_secure_storage_could_not_be_opened_restar.f742f04": "No se pudo abrir el almacenamiento seguro de Android. Reinicia WorkClock e inténtalo de nuevo. El token sigue en el campo.",
+  "legacy.workclock_could_not_create_a_secure_key_on_this_d.98ddc84": "WorkClock no pudo crear una clave de seguridad en este dispositivo. Desbloquea el teléfono, reinicia WorkClock e inténtalo de nuevo.",
+  "legacy.the_phone_s_saved_security_key_is_no_longer_valid.232cad0": "La clave de seguridad guardada en el teléfono ya no es válida. Desconecta Rompslomp y vuelve a introducir el token para crear una clave nueva.",
+  "legacy.your_phone_needs_to_be_unlocked_before_this_token.c36ad99": "El teléfono debe estar desbloqueado para guardar este token. Desbloquéalo e inténtalo de nuevo.",
+  "legacy.android_could_not_use_the_saved_security_key_rest.82dd72e": "Android no pudo utilizar la clave de seguridad guardada. Reinicia el teléfono e inténtalo de nuevo.",
+  "legacy.workclock_could_not_prepare_secure_encryption_on.ca05eb4": "WorkClock no pudo preparar el cifrado seguro en este dispositivo. Reinicia WorkClock e inténtalo de nuevo.",
+  "legacy.workclock_could_not_encrypt_the_token_nothing_was.cbde494": "WorkClock no pudo cifrar el token. No se ha guardado nada; inténtalo de nuevo.",
+  "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android no pudo guardar el token cifrado en el almacenamiento de la aplicación. Comprueba que haya espacio libre en el teléfono e inténtalo de nuevo.",
+  "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "El token se guardó, pero WorkClock no pudo verificarlo. Intenta guardarlo de nuevo; todavía no se ha confirmado.",
+  "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "No se pudo abrir el token guardado porque falta la clave de seguridad o está dañada. Desconecta Rompslomp y guarda el token de nuevo.",
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Se produjo un error al guardar el token. El campo no se ha borrado; inténtalo de nuevo."
 }

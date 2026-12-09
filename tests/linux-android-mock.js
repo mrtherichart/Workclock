@@ -44,7 +44,7 @@
     saveFolderBackup:json=>calls.push(["saveFolderBackup",json]),
     openPlaceOnMap:id=>calls.push(["openPlaceOnMap",id]),
     rompslompHasToken:()=>false,
-    rompslompSaveToken:()=>true,
+    rompslompSaveToken:()=>"OK",
     rompslompClearToken:()=>calls.push(["rompslompClearToken"]),
     rompslompRequest:(id,method,path,body)=>calls.push(["rompslompRequest",id,method,path,body])
   };

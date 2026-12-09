@@ -2,14 +2,20 @@ package nl.workclock.app
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
+import android.security.keystore.UserNotAuthenticatedException
 import android.util.Base64
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.InvalidKeyException
 import java.security.KeyStore
+import java.security.ProviderException
+import java.security.UnrecoverableKeyException
 import java.util.concurrent.Executors
+import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -29,37 +35,90 @@ class RompslompApi(
         private const val KEY_ALIAS = "workclock.rompslomp.api-token.v1"
         private const val BASE_URL = "https://api.rompslomp.nl"
         private const val MAX_BODY_BYTES = 2 * 1024 * 1024
+
+        const val SAVE_OK = "OK"
+        const val SAVE_EMPTY = "RSP-001"
+        const val SAVE_FORMAT = "RSP-002"
+        const val SAVE_KEYSTORE_UNAVAILABLE = "RSP-101"
+        const val SAVE_KEY_CREATE_FAILED = "RSP-102"
+        const val SAVE_KEY_INVALIDATED = "RSP-103"
+        const val SAVE_UNLOCK_REQUIRED = "RSP-104"
+        const val SAVE_KEY_UNAVAILABLE = "RSP-105"
+        const val SAVE_ENCRYPTION_UNAVAILABLE = "RSP-106"
+        const val SAVE_ENCRYPTION_FAILED = "RSP-107"
+        const val SAVE_STORAGE_FAILED = "RSP-108"
+        const val SAVE_VERIFY_FAILED = "RSP-109"
+        const val SAVE_STORED_DATA_UNREADABLE = "RSP-110"
+        const val SAVE_UNEXPECTED = "RSP-199"
     }
 
-    @Synchronized
-    fun hasToken(): Boolean = readToken() != null
+    private data class TokenReadResult(val token: String? = null, val errorCode: String? = null)
 
     @Synchronized
-    fun saveToken(rawToken: String): Boolean {
+    fun hasToken(): Boolean = readTokenResult().token != null
+
+    /** Returns SAVE_OK or a stable, user-displayable error code. Never returns token data. */
+    @Synchronized
+    fun saveToken(rawToken: String): String {
         val token = rawToken.trim()
-        // Do not guess a minimum token length: let Rompslomp validate the credential.
-        if (token.isEmpty() || token.length > 4096 || token.any { it.isWhitespace() }) return false
-        return try {
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey())
-            val encrypted = cipher.doFinal(token.toByteArray(Charsets.UTF_8))
-            val persisted = preferences.edit()
+        if (token.isEmpty()) return SAVE_EMPTY
+        if (token.length > 4096 || token.any { it.isWhitespace() }) return SAVE_FORMAT
+
+        val keyStore = try {
+            loadKeyStore()
+        } catch (_: Exception) {
+            return SAVE_KEYSTORE_UNAVAILABLE
+        }
+
+        val existingKey = try {
+            keyStore.getKey(KEY_ALIAS, null) as? SecretKey
+        } catch (error: Exception) {
+            return keyErrorCode(error)
+        }
+        val key = existingKey ?: try {
+            createSecretKey()
+        } catch (_: Exception) {
+            return SAVE_KEY_CREATE_FAILED
+        }
+
+        val cipher = try {
+            Cipher.getInstance("AES/GCM/NoPadding")
+        } catch (_: Exception) {
+            return SAVE_ENCRYPTION_UNAVAILABLE
+        }
+
+        try {
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+        } catch (error: Exception) {
+            return keyErrorCode(error)
+        }
+
+        val encrypted = try {
+            cipher.doFinal(token.toByteArray(Charsets.UTF_8))
+        } catch (_: Exception) {
+            return SAVE_ENCRYPTION_FAILED
+        }
+
+        val persisted = try {
+            preferences.edit()
                 .putString("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
                 .putString("ciphertext", Base64.encodeToString(encrypted, Base64.NO_WRAP))
                 .commit()
-            // A successful encryption is not enough: verify durable storage and decryption
-            // before telling the UI it is safe to clear the pasted token.
-            persisted && readToken() == token
         } catch (_: Exception) {
             false
         }
+        if (!persisted) return SAVE_STORAGE_FAILED
+
+        val verification = readTokenResult()
+        if (verification.token != token) return verification.errorCode ?: SAVE_VERIFY_FAILED
+        return SAVE_OK
     }
 
     @Synchronized
     fun clearToken() {
         preferences.edit().clear().commit()
         try {
-            KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(KEY_ALIAS)
+            loadKeyStore().deleteEntry(KEY_ALIAS)
         } catch (_: Exception) {
             // Clearing the stored ciphertext is sufficient to disconnect if key deletion fails.
         }
@@ -81,7 +140,7 @@ class RompslompApi(
         executor.execute {
             var connection: HttpURLConnection? = null
             try {
-                val token = readToken() ?: throw IllegalStateException("No Rompslomp API token is saved.")
+                val token = readTokenResult().token ?: throw IllegalStateException("No Rompslomp API token is saved.")
                 connection = (URL(BASE_URL + path).openConnection() as HttpURLConnection).apply {
                     requestMethod = verb
                     connectTimeout = 20_000
@@ -121,27 +180,55 @@ class RompslompApi(
         }
     }
 
+    /** Reading never creates a replacement key: missing/corrupt key material stays distinguishable. */
     @Synchronized
-    private fun readToken(): String? {
-        val ivValue = preferences.getString("iv", null) ?: return null
-        val cipherValue = preferences.getString("ciphertext", null) ?: return null
-        return try {
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(
-                Cipher.DECRYPT_MODE,
-                secretKey(),
-                GCMParameterSpec(128, Base64.decode(ivValue, Base64.NO_WRAP))
-            )
-            String(cipher.doFinal(Base64.decode(cipherValue, Base64.NO_WRAP)), Charsets.UTF_8)
+    private fun readTokenResult(): TokenReadResult {
+        val ivValue = try { preferences.getString("iv", null) } catch (_: Exception) { return TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE) }
+        val cipherValue = try { preferences.getString("ciphertext", null) } catch (_: Exception) { return TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE) }
+        if (ivValue == null && cipherValue == null) return TokenReadResult()
+        if (ivValue == null || cipherValue == null) return TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE)
+
+        val keyStore = try {
+            loadKeyStore()
         } catch (_: Exception) {
-            null
+            return TokenReadResult(errorCode = SAVE_KEYSTORE_UNAVAILABLE)
+        }
+        val key = try {
+            keyStore.getKey(KEY_ALIAS, null) as? SecretKey
+        } catch (error: Exception) {
+            return TokenReadResult(errorCode = keyErrorCode(error))
+        } ?: return TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE)
+
+        val iv: ByteArray
+        val encrypted: ByteArray
+        try {
+            iv = Base64.decode(ivValue, Base64.NO_WRAP)
+            encrypted = Base64.decode(cipherValue, Base64.NO_WRAP)
+        } catch (_: Exception) {
+            return TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE)
+        }
+        val cipher = try {
+            Cipher.getInstance("AES/GCM/NoPadding")
+        } catch (_: Exception) {
+            return TokenReadResult(errorCode = SAVE_ENCRYPTION_UNAVAILABLE)
+        }
+        try {
+            cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
+        } catch (error: Exception) {
+            return TokenReadResult(errorCode = keyErrorCode(error))
+        }
+        return try {
+            TokenReadResult(token = String(cipher.doFinal(encrypted), Charsets.UTF_8))
+        } catch (_: AEADBadTagException) {
+            TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE)
+        } catch (_: Exception) {
+            TokenReadResult(errorCode = SAVE_STORED_DATA_UNREADABLE)
         }
     }
 
-    @Synchronized
-    private fun secretKey(): SecretKey {
-        val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (keyStore.getKey(KEY_ALIAS, null) as? SecretKey)?.let { return it }
+    private fun loadKeyStore(): KeyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+
+    private fun createSecretKey(): SecretKey {
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         generator.init(
             KeyGenParameterSpec.Builder(
@@ -154,5 +241,22 @@ class RompslompApi(
                 .build()
         )
         return generator.generateKey()
+    }
+
+    private fun keyErrorCode(error: Throwable): String = when {
+        hasCause<KeyPermanentlyInvalidatedException>(error) -> SAVE_KEY_INVALIDATED
+        hasCause<UserNotAuthenticatedException>(error) -> SAVE_UNLOCK_REQUIRED
+        hasCause<UnrecoverableKeyException>(error) || hasCause<InvalidKeyException>(error) -> SAVE_KEY_UNAVAILABLE
+        hasCause<SecurityException>(error) || hasCause<ProviderException>(error) -> SAVE_KEYSTORE_UNAVAILABLE
+        else -> SAVE_KEY_UNAVAILABLE
+    }
+
+    private inline fun <reified T : Throwable> hasCause(error: Throwable): Boolean {
+        var current: Throwable? = error
+        while (current != null) {
+            if (current is T) return true
+            current = current.cause
+        }
+        return false
     }
 }

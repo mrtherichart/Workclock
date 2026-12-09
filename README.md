@@ -49,3 +49,8 @@ Background location uses Android geofences, not continuous GPS tracking. Arrival
 ## License
 
 No license has been specified for this repository.
+
+
+## Rompslomp token save errors
+
+Token-save failures return stable `RSP-xxx` codes to the WebView. The code is shown before a localized, user-friendly explanation in the Rompslomp connection message. Codes are defined in `RompslompApi.kt` and mapped to translations in `rompslomp-export.js`. The save path reports input validation, Android Keystore access/key creation, encryption, persistent storage, and read-back verification failures separately. No token, key material, exception text, or diagnostic log is exposed to the UI.
