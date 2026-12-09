@@ -468,7 +468,7 @@
   "legacy.this_week.7b72883": "This week",
   "legacy.previous_week.c4970e0": "Previous week",
   "legacy.next_week.5a20763": "Next week",
-  "legacy.round_exported_duration_to_nearest_15_minutes.bc08e6a": "Round exported duration to nearest 15 minutes",
+  "legacy.round_start_and_end_times_independently_to_neares.7886908": "Round start and end times independently to nearest 15 min",
   "legacy.no_hours_in_this_period.3aff2df": "No hours in this period.",
   "legacy.unexported_hours_are_selected_by_default.199662a": "Unexported hours are selected by default.",
   "legacy.select_all_hours_for_client.e7539db": "Select all hours for {client}",
@@ -525,5 +525,7 @@
   "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android could not save the encrypted token to app storage. Check that your phone has enough free space and try again.",
   "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "The token was saved, but WorkClock could not verify it. Please try saving it again; it has not been accepted.",
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "The saved token could not be opened because its security key is missing or damaged. Disconnect Rompslomp and save the token again.",
-  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Something went wrong while saving the token. It has not been cleared; please try again."
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Something went wrong while saving the token. It has not been cleared; please try again.",
+  "legacy.break_minutes_min.341f437": "Break: {minutes} min",
+  "legacy.enter_break_in_rompslomp.fe51724": "[ENTER BREAK IN ROMPSLOMP]"
 }

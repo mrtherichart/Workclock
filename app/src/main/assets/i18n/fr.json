@@ -468,7 +468,7 @@
   "legacy.this_week.7b72883": "Cette semaine",
   "legacy.previous_week.c4970e0": "Semaine précédente",
   "legacy.next_week.5a20763": "Semaine suivante",
-  "legacy.round_exported_duration_to_nearest_15_minutes.bc08e6a": "Arrondir la durée exportée au quart d’heure le plus proche",
+  "legacy.round_start_and_end_times_independently_to_neares.7886908": "Arrondir séparément le début et la fin au quart d’heure le plus proche",
   "legacy.no_hours_in_this_period.3aff2df": "Aucune heure sur cette période.",
   "legacy.unexported_hours_are_selected_by_default.199662a": "Les heures non exportées sont sélectionnées par défaut.",
   "legacy.select_all_hours_for_client.e7539db": "Sélectionner toutes les heures pour {client}",
@@ -525,5 +525,7 @@
   "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android n’a pas pu enregistrer le jeton chiffré dans le stockage de l’application. Vérifiez l’espace libre sur votre téléphone et réessayez.",
   "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "Le jeton a été enregistré, mais WorkClock n’a pas pu le vérifier. Essayez de l’enregistrer à nouveau ; il n’a pas été validé.",
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "Le jeton enregistré n’a pas pu être ouvert, car la clé de sécurité est absente ou endommagée. Déconnectez Rompslomp et enregistrez à nouveau le jeton.",
-  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Une erreur s’est produite lors de l’enregistrement du jeton. Le champ n’a pas été effacé ; veuillez réessayer."
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Une erreur s’est produite lors de l’enregistrement du jeton. Le champ n’a pas été effacé ; veuillez réessayer.",
+  "legacy.break_minutes_min.341f437": "Pause : {minutes} min",
+  "legacy.enter_break_in_rompslomp.fe51724": "[SAISIR LA PAUSE DANS ROMPSLOMP]"
 }

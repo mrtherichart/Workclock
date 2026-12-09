@@ -4,7 +4,7 @@ WorkClock is an Android app for recording working hours and travel kilometres. I
 
 You can enter hours yourself or use saved locations for arrival and departure reminders. Location reminders suggest times; you still review and confirm your workday.
 
-The **Export** tab can connect to Rompslomp, link each WorkClock project to a Rompslomp customer, and export selected confirmed hours. It supports whole-week ranges, nearest-quarter duration rounding, proportional break allocation, and an export history. The personal API token is encrypted with Android Keystore and excluded from Android backups. WorkClock verifies that the encrypted token can be read back before clearing the input; if secure storage fails, the pasted token remains in the field. Project links and export history remain in the normal WorkClock backup. Rompslomp project IDs are not sent because project management is not exposed by the published API, so hours are created against the selected customer without a project.
+The **Export** tab can connect to Rompslomp, link each WorkClock project to a Rompslomp customer, and export selected confirmed hours. It supports whole-week ranges, independent nearest-quarter rounding of start and end times, proportional break allocation, a manual Rompslomp pause reminder in each description, and an export history. The personal API token is encrypted with Android Keystore and excluded from Android backups. WorkClock verifies that the encrypted token can be read back before clearing the input; if secure storage fails, the pasted token remains in the field. Project links and export history remain in the normal WorkClock backup. Rompslomp project IDs are not sent because project management is not exposed by the published API, so hours are created against the selected customer without a project. Since the API does not expose a writable pause field, each description includes the allocated pause and a `[PAUZE NOG IN ROMPSLOMP INVULLEN]` reminder (translated to the selected app language). After entering the pause manually in Rompslomp, remove that reminder from the description; the pause amount remains as a reference.
 
 ## Install
 
@@ -36,7 +36,7 @@ To modify translations, edit `tools/translation-strings.tsv` and run
 WebView bundle, and localized Android notification resources. Business records
 (project/location names and backup data) are never translated.
 
-Run `node tests/i18n.test.cjs` to verify dictionary completeness and language switching. Run `node tests/rompslomp-export.test.cjs` to verify week selection, quarter-hour rounding, proportional break allocation and client-group checkbox state.
+Run `node tests/i18n.test.cjs` to verify dictionary completeness and language switching. Run `node tests/rompslomp-export.test.cjs` to verify week selection, independent quarter-hour time rounding, pause descriptions, proportional break allocation and client-group checkbox state.
 
 ## Building
 

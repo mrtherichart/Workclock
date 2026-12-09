@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../app/src/main/assets/rompslomp-export.js'),'utf8');
-const window={};
+const window={WorkClockI18n:{locale:'en-GB',t:(message,vars)=>String(message).replace(/\{([\w-]+)\}/g,(_,key)=>vars?.[key]??`{${key}}`)}};
 const document={readyState:'loading',addEventListener(){}};
 const context=vm.createContext({window,document,Date,Math,Number,String,Object,Array,Map,Set,Promise});
 vm.runInContext(source,context,{filename:'rompslomp-export.js'});
@@ -19,10 +19,36 @@ for (const code of ['RSP-001','RSP-002','RSP-101','RSP-102','RSP-103','RSP-104',
 }
 const readMethod=nativeSource.slice(nativeSource.indexOf('private fun readTokenResult'),nativeSource.indexOf('private fun loadKeyStore'));
 assert(!readMethod.includes('createSecretKey'), 'Reading a token must never generate a replacement encryption key.');
-assert.equal(m.roundToQuarter(7),0);
-assert.equal(m.roundToQuarter(8),15);
-assert.equal(m.roundToQuarter(22),15);
-assert.equal(m.roundToQuarter(23),30);
+// Start and end are rounded independently; the break is never subtracted from the end time.
+const roundedEntry=m.calculateExportTiming(new Date(2026,10,20,8,2),new Date(2026,10,20,17,15),60,true);
+assert.equal(roundedEntry.apiStart.getHours(),8);
+assert.equal(roundedEntry.apiStart.getMinutes(),0);
+const roundsUp=m.roundDateToQuarter(new Date(2026,10,20,8,8));
+assert.equal(roundsUp.getHours(),8);
+assert.equal(roundsUp.getMinutes(),15,'08:08 rounds up to 08:15.');
+const roundsDown=m.roundDateToQuarter(new Date(2026,10,20,8,7));
+assert.equal(roundsDown.getMinutes(),0,'08:07 rounds down to 08:00.');
+assert.equal(roundedEntry.apiEnd.getHours(),17);
+assert.equal(roundedEntry.apiEnd.getMinutes(),15);
+assert.equal(roundedEntry.grossMinutes,555);
+assert.equal(roundedEntry.durationMinutes,495,'Billable duration is rounded start/end span minus the allocated break.');
+const unroundedEntry=m.calculateExportTiming(new Date(2026,10,20,8,2),new Date(2026,10,20,17,15),60,false);
+assert.equal(unroundedEntry.apiStart.getMinutes(),2);
+assert.equal(unroundedEntry.apiEnd.getMinutes(),15);
+assert.equal(unroundedEntry.durationMinutes,493,'Disabling rounding preserves both original times.');
+const description=m.buildExportDescription({projectName:'Van Dale',apiStart:roundedEntry.apiStart,apiEnd:roundedEntry.apiEnd,breakMinutes:60});
+assert(description.includes('Van Dale'));
+assert(description.includes('08:00'));
+assert(description.includes('17:15'));
+assert(description.includes('60'));
+assert(description.includes('[ENTER BREAK IN ROMPSLOMP]'),'A positive break must include the manual-update marker.');
+assert.equal(description,'Van Dale · 08:00–17:15 · Break: 60 min · [ENTER BREAK IN ROMPSLOMP]');
+const noBreakDescription=m.buildExportDescription({projectName:'Own work',apiStart:roundedEntry.apiStart,apiEnd:roundedEntry.apiEnd,breakMinutes:0});
+assert(noBreakDescription.includes('0 min'));
+assert(!noBreakDescription.includes('[ENTER BREAK IN ROMPSLOMP]'),'A zero break does not need a manual-update marker.');
+const longDescription=m.buildExportDescription({projectName:'Very '.repeat(100),apiStart:roundedEntry.apiStart,apiEnd:roundedEntry.apiEnd,breakMinutes:60});
+assert(longDescription.length<=255,'Rompslomp description must remain within its 255-character limit.');
+assert(longDescription.includes('[ENTER BREAK IN ROMPSLOMP]'),'Truncating a long project name must not remove the pause reminder.');
 assert.deepEqual(Array.from(m.allocateBreakMinutes([240,240],30)),[15,15]);
 assert.deepEqual(Array.from(m.allocateBreakMinutes([180,300],30)),[11,19]);
 assert.equal(m.allocateBreakMinutes([30,30],90).reduce((a,b)=>a+b,0),60,'Break allocation cannot exceed recorded work time');
@@ -59,4 +85,4 @@ for(const date of [new Date(2026,0,1,12),new Date(2026,12-1,31,12),new Date(2027
   assert.equal(m.weekValue(monday),value,'ISO week conversion must round-trip');
   assert.equal(monday.getDay(),1,'Week selection must resolve to Monday');
 }
-console.log('Rompslomp export: nearest-quarter rounding, proportional break allocation, tri-state selection, ISO week ranges and safe API-token save handling passed.');
+console.log('Rompslomp export: independent start/end rounding, pause descriptions, proportional break allocation, tri-state selection, ISO week ranges and safe API-token save handling passed.');

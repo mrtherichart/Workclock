@@ -468,7 +468,7 @@
   "legacy.this_week.7b72883": "Deze week",
   "legacy.previous_week.c4970e0": "Vorige week",
   "legacy.next_week.5a20763": "Volgende week",
-  "legacy.round_exported_duration_to_nearest_15_minutes.bc08e6a": "Rond de geëxporteerde duur af op het dichtstbijzijnde kwartier",
+  "legacy.round_start_and_end_times_independently_to_neares.7886908": "Rond begin- en eindtijd afzonderlijk af op kwartieren",
   "legacy.no_hours_in_this_period.3aff2df": "Geen uren in deze periode.",
   "legacy.unexported_hours_are_selected_by_default.199662a": "Niet-geëxporteerde uren zijn standaard geselecteerd.",
   "legacy.select_all_hours_for_client.e7539db": "Selecteer alle uren voor {client}",
@@ -525,5 +525,7 @@
   "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android kon de versleutelde token niet in de appopslag opslaan. Controleer of je telefoon genoeg vrije ruimte heeft en probeer het opnieuw.",
   "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "De token is opgeslagen, maar WorkClock kon deze niet controleren. Sla de token opnieuw op; de verbinding is nog niet bevestigd.",
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "De opgeslagen token kon niet worden geopend omdat de beveiligingssleutel ontbreekt of beschadigd is. Koppel Rompslomp los en sla de token opnieuw op.",
-  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Er ging iets mis bij het opslaan van de token. De invoer is niet gewist; probeer het opnieuw."
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Er ging iets mis bij het opslaan van de token. De invoer is niet gewist; probeer het opnieuw.",
+  "legacy.break_minutes_min.341f437": "Pauze: {minutes} min",
+  "legacy.enter_break_in_rompslomp.fe51724": "[PAUZE NOG IN ROMPSLOMP INVULLEN]"
 }

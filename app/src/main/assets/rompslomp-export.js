@@ -60,7 +60,38 @@
     const m = Math.max(0, Math.round(Number(minutes) || 0));
     return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
   }
-  function roundToQuarter(minutes) { return Math.max(0, Math.round((Number(minutes) || 0) / 15) * 15); }
+  function roundDateToQuarter(value) {
+    const date = new Date(value);
+    return new Date(Math.round(date.getTime() / 900000) * 900000);
+  }
+  function calculateExportTiming(startValue, stopValue, breakMinutes, round) {
+    const actualStart = new Date(startValue);
+    const actualStop = new Date(stopValue);
+    const apiStart = round ? roundDateToQuarter(actualStart) : actualStart;
+    const apiEnd = round ? roundDateToQuarter(actualStop) : actualStop;
+    const grossMinutes = Math.max(0, Math.round((apiEnd.getTime() - apiStart.getTime()) / 60000));
+    const pauseMinutes = Math.max(0, Math.round(Number(breakMinutes) || 0));
+    return {
+      apiStart,
+      apiEnd,
+      grossMinutes,
+      durationMinutes: Math.max(0, grossMinutes - pauseMinutes)
+    };
+  }
+  function buildExportDescription(entry) {
+    const timeRange = `${fmtTime(entry.apiStart || entry.actualStart)}–${fmtTime(entry.apiEnd || entry.actualStop)}`;
+    const breakText = t("Break: {minutes} min", { minutes: entry.breakMinutes });
+    const marker = Number(entry.breakMinutes) > 0 ? t("[ENTER BREAK IN ROMPSLOMP]") : "";
+    const suffix = [timeRange, breakText, marker].filter(Boolean).join(" · ");
+    const projectName = String(entry.projectName || "");
+    const full = `${projectName} · ${suffix}`;
+    if (full.length <= 255) return full;
+    const availableNameLength = Math.max(0, 255 - suffix.length - 3);
+    const shortenedName = availableNameLength > 1
+      ? `${projectName.slice(0, availableNameLength - 1)}…`
+      : projectName.slice(0, availableNameLength);
+    return `${shortenedName} · ${suffix}`.slice(0, 255);
+  }
   function allocateBreakMinutes(durations, breakMinutes) {
     const values = durations.map(value => Math.max(0, Math.round(Number(value) || 0)));
     const total = values.reduce((sum, value) => sum + value, 0);
@@ -194,20 +225,21 @@
         const customer = customers.find(item => String(item.id) === String(mapping?.customerId));
         const customerName = customer?.name || mapping?.customerName || "";
         const customerId = mapping?.customerId ? String(mapping.customerId) : "";
-        const roundedMinutes = round ? roundToQuarter(duration) : duration;
-        if (roundedMinutes <= 0) return;
-        const originalStart = new Date(segment.start);
-        // Preserve the actual start. Only the billable duration is rounded; the API end is derived from that duration.
-        const apiStart = new Date(originalStart);
-        const apiEnd = new Date(apiStart.getTime() + roundedMinutes * 60000);
-        const signature = [dayDate, segment.projectId || "", segment.projectName || "", segment.start, segment.stop, day.breakMin || 0, breaks[index], roundedMinutes, customerId, round ? 1 : 0].join("|");
+        // Round the clock times independently. Never shorten the end time to
+        // subtract a break; Rompslomp's pause field is updated manually later.
+        const timing = calculateExportTiming(segment.start, segment.stop, breaks[index], round);
+        const exportDurationMinutes = timing.durationMinutes;
+        if (exportDurationMinutes <= 0) return;
+        const apiStart = timing.apiStart;
+        const apiEnd = timing.apiEnd;
+        const signature = [dayDate, segment.projectId || "", segment.projectName || "", segment.start, segment.stop, day.breakMin || 0, breaks[index], exportDurationMinutes, customerId, round ? 1 : 0, apiStart.toISOString(), apiEnd.toISOString()].join("|");
         // An existing remote ID is never silently duplicated. Changed local entries stay visible in history for manual review.
         if (exportedRecord) return;
         entries.push({
           key, dayId: day.id, segmentId: segment.id, date: dayDate,
           projectId: String(segment.projectId || ""), projectName: String(segment.projectName || "Unspecified project"),
-          actualStart: segment.start, actualStop: segment.stop, breakMinutes: breaks[index], grossMinutes: gross[index],
-          durationMinutes: roundedMinutes, originalDurationMinutes: duration,
+          actualStart: segment.start, actualStop: segment.stop, breakMinutes: breaks[index], grossMinutes: timing.grossMinutes,
+          durationMinutes: exportDurationMinutes, originalDurationMinutes: duration,
           customerId, customerName, mapped: !!customerId,
           apiStart: apiStart.toISOString(), apiEnd: apiEnd.toISOString(), signature,
           exportedRecord: null
@@ -386,7 +418,7 @@
         const rows = group.entries.map(entry => {
           const checked = selectedKeys.has(entry.key);
           const label = `${fmtDate(entry.date)} · ${entry.projectName}`;
-          const meta = `${fmtTime(entry.actualStart)}–${fmtTime(entry.actualStop)} · ${t("break allocation")} ${entry.breakMinutes}m${entry.mapped ? "" : ` · ${t("Customer link missing")}`}`;
+          const meta = `${fmtTime(entry.apiStart)}–${fmtTime(entry.apiEnd)} · ${t("break allocation")} ${entry.breakMinutes}m${entry.mapped ? "" : ` · ${t("Customer link missing")}`}`;
           return `<label class="exportHourRow ${entry.mapped ? "" : "unlinked"}" data-hour-key="${safeText(entry.key)}"><input type="checkbox" class="exportHourCheck" data-hour-key="${safeText(entry.key)}" ${checked ? "checked" : ""} ${entry.durationMinutes <= 0 ? "disabled" : ""}><span class="exportHourCopy"><span class="exportHourMain"><strong>${safeText(label)}</strong><span class="exportDuration">${fmtDuration(entry.durationMinutes)}</span></span><span class="exportHourMeta">${safeText(meta)}</span></span></label>`;
         }).join("");
         return `<section class="exportClientGroup" data-group-key="${safeText(group.key)}">${header}${rows}</section>`;
@@ -435,11 +467,11 @@
     if (index < 0) return "missing";
     const gross = segments.map(item => Math.max(0, Math.round((new Date(item.stop) - new Date(item.start)) / 60000)));
     const breaks = allocateBreakMinutes(gross, day.breakMin);
-    const duration = Math.max(0, gross[index] - breaks[index]);
     const round = record.roundToQuarter !== false;
-    const finalDuration = round ? roundToQuarter(duration) : duration;
+    const timing = calculateExportTiming(segment.start, segment.stop, breaks[index], round);
     const customerId = mappingFor(data, segment.projectId || "")?.customerId || "";
-    return [day.date || "", segment.projectId || "", segment.projectName || "", segment.start, segment.stop, day.breakMin || 0, breaks[index], finalDuration, customerId, round ? 1 : 0].join("|");
+    const dayDate = day.date || (day.start ? localDateKey(new Date(day.start)) : "");
+    return [dayDate, segment.projectId || "", segment.projectName || "", segment.start, segment.stop, day.breakMin || 0, breaks[index], timing.durationMinutes, customerId, round ? 1 : 0, timing.apiStart.toISOString(), timing.apiEnd.toISOString()].join("|");
   }
 
   function renderAll() {
@@ -522,7 +554,7 @@
       for (const entry of chosen) {
         const start = new Date(entry.apiStart);
         const end = new Date(entry.apiEnd);
-        const description = `${entry.projectName} · ${fmtTime(entry.actualStart)}–${fmtTime(entry.actualStop)} · ${t("break")} ${entry.breakMinutes}m`;
+        const description = buildExportDescription(entry);
         const payload = { hour: {
           client_id: /^\d+$/.test(entry.customerId) ? Number(entry.customerId) : entry.customerId,
           project_id: null,
@@ -637,7 +669,7 @@
     if (connected) connectAndLoad();
   }
 
-  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundToQuarter, allocateBreakMinutes, parentState, persistTokenInput, tokenSaveMessage, TOKEN_SAVE_MESSAGES });
+  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundDateToQuarter, calculateExportTiming, buildExportDescription, allocateBreakMinutes, parentState, persistTokenInput, tokenSaveMessage, TOKEN_SAVE_MESSAGES });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

@@ -468,7 +468,7 @@
   "legacy.this_week.7b72883": "Esta semana",
   "legacy.previous_week.c4970e0": "Semana anterior",
   "legacy.next_week.5a20763": "Semana siguiente",
-  "legacy.round_exported_duration_to_nearest_15_minutes.bc08e6a": "Redondear la duración exportada al cuarto de hora más cercano",
+  "legacy.round_start_and_end_times_independently_to_neares.7886908": "Redondear por separado el inicio y el fin al cuarto de hora más cercano",
   "legacy.no_hours_in_this_period.3aff2df": "No hay horas en este período.",
   "legacy.unexported_hours_are_selected_by_default.199662a": "Las horas no exportadas están seleccionadas de forma predeterminada.",
   "legacy.select_all_hours_for_client.e7539db": "Seleccionar todas las horas de {client}",
@@ -525,5 +525,7 @@
   "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android no pudo guardar el token cifrado en el almacenamiento de la aplicación. Comprueba que haya espacio libre en el teléfono e inténtalo de nuevo.",
   "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "El token se guardó, pero WorkClock no pudo verificarlo. Intenta guardarlo de nuevo; todavía no se ha confirmado.",
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "No se pudo abrir el token guardado porque falta la clave de seguridad o está dañada. Desconecta Rompslomp y guarda el token de nuevo.",
-  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Se produjo un error al guardar el token. El campo no se ha borrado; inténtalo de nuevo."
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Se produjo un error al guardar el token. El campo no se ha borrado; inténtalo de nuevo.",
+  "legacy.break_minutes_min.341f437": "Pausa: {minutes} min",
+  "legacy.enter_break_in_rompslomp.fe51724": "[INTRODUCIR PAUSA EN ROMPSLOMP]"
 }

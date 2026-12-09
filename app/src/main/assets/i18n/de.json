@@ -468,7 +468,7 @@
   "legacy.this_week.7b72883": "Diese Woche",
   "legacy.previous_week.c4970e0": "Vorherige Woche",
   "legacy.next_week.5a20763": "Nächste Woche",
-  "legacy.round_exported_duration_to_nearest_15_minutes.bc08e6a": "Exportierte Dauer auf die nächsten 15 Minuten runden",
+  "legacy.round_start_and_end_times_independently_to_neares.7886908": "Start- und Endzeit getrennt auf 15-Minuten-Schritte runden",
   "legacy.no_hours_in_this_period.3aff2df": "Keine Stunden in diesem Zeitraum.",
   "legacy.unexported_hours_are_selected_by_default.199662a": "Nicht exportierte Stunden sind standardmäßig ausgewählt.",
   "legacy.select_all_hours_for_client.e7539db": "Alle Stunden für {client} auswählen",
@@ -525,5 +525,7 @@
   "legacy.android_could_not_save_the_encrypted_token_to_app.35ab9ae": "Android konnte das verschlüsselte Token nicht im App-Speicher ablegen. Prüfe, ob auf deinem Telefon genügend Speicherplatz frei ist, und versuche es erneut.",
   "legacy.the_token_was_saved_but_workclock_could_not_verif.c699902": "Das Token wurde gespeichert, aber WorkClock konnte es nicht überprüfen. Speichere das Token erneut; die Verbindung wurde noch nicht bestätigt.",
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "Das gespeicherte Token konnte nicht geöffnet werden, weil der Sicherheitsschlüssel fehlt oder beschädigt ist. Trenne Rompslomp und speichere das Token erneut.",
-  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Beim Speichern des Tokens ist etwas schiefgelaufen. Das Eingabefeld wurde nicht geleert; bitte versuche es erneut."
+  "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Beim Speichern des Tokens ist etwas schiefgelaufen. Das Eingabefeld wurde nicht geleert; bitte versuche es erneut.",
+  "legacy.break_minutes_min.341f437": "Pause: {minutes} Min.",
+  "legacy.enter_break_in_rompslomp.fe51724": "[PAUSE NOCH IN ROMPSLOMP EINTRAGEN]"
 }
