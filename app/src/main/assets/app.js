@@ -940,11 +940,14 @@ window.__WorkClockUpdateStatus=function(info){
   if(!info)return;
   const message=String(info.message||"");
   const stateName=String(info.state||"");
+  const installing=stateName==="installing";
   if(stateName==="error")localStorage.removeItem("workclock-update-checked-at");
-  setNotice("updateMessage",message,stateName==="error"||stateName==="migration"?"bad":stateName==="current"?"good":undefined);
-  updateButton.disabled=stateName==="checking"||stateName==="downloading"||stateName==="installing";
-  installButton.classList.toggle("hidden",stateName!=="available");
-  installButton.disabled=stateName!=="available";
+  const shownMessage=installing?message+" If Android does not finish, return here and tap Download & install again.":message;
+  setNotice("updateMessage",shownMessage,stateName==="error"||stateName==="migration"?"bad":stateName==="current"?"good":undefined);
+  updateButton.disabled=stateName==="checking"||stateName==="downloading"||installing;
+  const retryable=stateName==="available"||installing;
+  installButton.classList.toggle("hidden",!retryable);
+  installButton.disabled=!retryable;
 };
 $("#updateVersion").textContent=`Installed: WorkClock ${WorkClockAndroid.appVersion()}`;
 updateButton.addEventListener("click",()=>WorkClockAndroid.checkForUpdates());

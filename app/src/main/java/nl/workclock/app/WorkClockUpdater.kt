@@ -39,9 +39,6 @@ class WorkClockUpdater(
     @Volatile private var candidate: Candidate? = null
     @Volatile private var busy = false
     private var pendingInstall: File? = null
-    private var pendingInstallVersion: String = ""
-    private var pendingInstallVersionCode: Long = 0L
-    private var awaitingInstallerResult = false
 
     private fun versionName(): String = try {
         activity.packageManager.getPackageInfo(activity.packageName, 0).versionName ?: "unknown"
@@ -145,9 +142,6 @@ class WorkClockUpdater(
                 if (!temp.renameTo(dest)) throw IllegalStateException("Could not finish saving the APK.")
                 ui.post {
                     pendingInstall = dest
-                    pendingInstallVersion = target.version
-                    pendingInstallVersionCode = archiveCode
-                    awaitingInstallerResult = false
                     notify("installing", "Download verified. Confirm installation when Android asks.", target.version)
                     launchInstaller()
                 }
@@ -159,24 +153,7 @@ class WorkClockUpdater(
     }
 
     fun onResume() {
-        if (pendingInstall == null || !activity.packageManager.canRequestPackageInstalls()) return
-        if (awaitingInstallerResult) {
-            // Android returns here after the user confirms, cancels, or Play Protect
-            // blocks the package. Keep the APK/candidate until success is confirmed.
-            awaitingInstallerResult = false
-            if (pendingInstallVersionCode > 0 && versionCode() >= pendingInstallVersionCode) {
-                pendingInstall?.delete()
-                pendingInstall = null
-                pendingInstallVersion = ""
-                pendingInstallVersionCode = 0L
-                candidate = null
-                notify("current", "WorkClock ${versionName()} is up to date.", versionName())
-            } else {
-                notify("available", "WorkClock $pendingInstallVersion is available.", pendingInstallVersion)
-            }
-        } else {
-            // Returning from Android settings for unknown-app permission: launch once
-            // permission has been granted. Do not relaunch after an install attempt.
+        if (pendingInstall != null && activity.packageManager.canRequestPackageInstalls()) {
             ui.post { launchInstaller() }
         }
     }
@@ -194,17 +171,16 @@ class WorkClockUpdater(
             }
             return
         }
+        pendingInstall = null
         val uri = FileProvider.getUriForFile(activity,
             "${activity.packageName}.fileprovider", apk)
         val intent = Intent(Intent.ACTION_VIEW)
             .setDataAndType(uri, "application/vnd.android.package-archive")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         try {
-            awaitingInstallerResult = true
             activity.startActivity(intent)
         } catch (e: Exception) {
-            awaitingInstallerResult = false
-            notify("available", "WorkClock $pendingInstallVersion is available.", pendingInstallVersion)
+            notify("error", "Android couldn't open Package Installer: ${e.message}")
         }
     }
 
