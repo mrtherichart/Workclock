@@ -92,6 +92,16 @@
       : projectName.slice(0, availableNameLength);
     return `${shortenedName} · ${suffix}`.slice(0, 255);
   }
+  function segmentsWithDayExtra(day) {
+    const source = (day?.segments || []).filter(segment => segment?.start && segment?.stop && new Date(segment.stop) > new Date(segment.start));
+    const extraMinutes = Math.max(0, Math.round(Number(day?.extraMinutes) || 0));
+    return source.map((segment, index) => ({
+      ...segment,
+      stop: extraMinutes && index === source.length - 1
+        ? new Date(new Date(segment.stop).getTime() + extraMinutes * 60000).toISOString()
+        : segment.stop
+    }));
+  }
   function allocateBreakMinutes(durations, breakMinutes) {
     const values = durations.map(value => Math.max(0, Math.round(Number(value) || 0)));
     const total = values.reduce((sum, value) => sum + value, 0);
@@ -213,9 +223,11 @@
     for (const day of data.days || []) {
       const dayDate = day.date || (day.start ? localDateKey(new Date(day.start)) : "");
       if (!dayDate || dayDate < period.from || dayDate > period.to || day.status !== "confirmed" || !day.start || !day.stop) continue;
-      const segments = (day.segments || []).filter(segment => segment?.start && segment?.stop && new Date(segment.stop) > new Date(segment.start));
+      const recordedSegments = (day.segments || []).filter(segment => segment?.start && segment?.stop && new Date(segment.stop) > new Date(segment.start));
+      const segments = segmentsWithDayExtra(day);
       if (!segments.length) continue;
-      const gross = segments.map(segment => Math.max(0, Math.round((new Date(segment.stop) - new Date(segment.start)) / 60000)));
+      // Allocate the recorded break over actual working sections only. Extra billable time is appended after the break allocation.
+      const gross = recordedSegments.map(segment => Math.max(0, Math.round((new Date(segment.stop) - new Date(segment.start)) / 60000)));
       const breaks = allocateBreakMinutes(gross, day.breakMin);
       segments.forEach((segment, index) => {
         const key = `${day.id}::${segment.id}`;
@@ -460,12 +472,13 @@
     const data = snapshot();
     const [dayId, segmentId] = key.split("::");
     const day = (data.days || []).find(item => item.id === dayId);
-    const segment = day?.segments?.find(item => item.id === segmentId);
-    if (!day || !segment) return "missing";
-    const segments = (day.segments || []).filter(item => item?.start && item?.stop && new Date(item.stop) > new Date(item.start));
-    const index = segments.findIndex(item => item.id === segmentId);
+    if (!day) return "missing";
+    const recordedSegments = (day.segments || []).filter(item => item?.start && item?.stop && new Date(item.stop) > new Date(item.start));
+    const segments = segmentsWithDayExtra(day);
+    const index = recordedSegments.findIndex(item => item.id === segmentId);
     if (index < 0) return "missing";
-    const gross = segments.map(item => Math.max(0, Math.round((new Date(item.stop) - new Date(item.start)) / 60000)));
+    const segment = segments[index];
+    const gross = recordedSegments.map(item => Math.max(0, Math.round((new Date(item.stop) - new Date(item.start)) / 60000)));
     const breaks = allocateBreakMinutes(gross, day.breakMin);
     const round = record.roundToQuarter !== false;
     const timing = calculateExportTiming(segment.start, segment.stop, breaks[index], round);
@@ -669,7 +682,7 @@
     if (connected) connectAndLoad();
   }
 
-  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundDateToQuarter, calculateExportTiming, buildExportDescription, allocateBreakMinutes, parentState, persistTokenInput, tokenSaveMessage, TOKEN_SAVE_MESSAGES });
+  window.WorkClockRompslompMath = Object.freeze({ mondayOfWeek, isoWeekData, weekValue, weekStart, roundDateToQuarter, calculateExportTiming, buildExportDescription, segmentsWithDayExtra, allocateBreakMinutes, parentState, persistTokenInput, tokenSaveMessage, TOKEN_SAVE_MESSAGES });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

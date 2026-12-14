@@ -527,5 +527,10 @@
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "De opgeslagen token kon niet worden geopend omdat de beveiligingssleutel ontbreekt of beschadigd is. Koppel Rompslomp los en sla de token opnieuw op.",
   "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Er ging iets mis bij het opslaan van de token. De invoer is niet gewist; probeer het opnieuw.",
   "legacy.break_minutes_min.341f437": "Pauze: {minutes} min",
-  "legacy.enter_break_in_rompslomp.fe51724": "[PAUZE NOG IN ROMPSLOMP INVULLEN]"
+  "legacy.enter_break_in_rompslomp.fe51724": "[PAUZE NOG IN ROMPSLOMP INVULLEN]",
+  "legacy.round_start_and_finish_to_nearest_15_min.72893b7": "Begin- en eindtijd afronden op 15 minuten",
+  "legacy.breaks_are_already_deducted_from_totals_do_not_su.b6bd0e9": "Pauzes zijn al van de totalen afgetrokken. Trek ze niet nogmaals af.",
+  "legacy.add_to_finish_time_hours.9bcf466": "Bij eindtijd optellen (uren)",
+  "legacy.this_extends_the_finish_time_in_the_weekstaat_and.5fdb4fe": "Dit verlengt de eindtijd in de Weekstaat en de Rompslomp-export.",
+  "legacy.extra_time_must_be_between_0_and_24_hours.9abef2c": "Extra tijd moet tussen 0 en 24 uur liggen."
 }

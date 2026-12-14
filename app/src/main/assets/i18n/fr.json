@@ -527,5 +527,10 @@
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "Le jeton enregistré n’a pas pu être ouvert, car la clé de sécurité est absente ou endommagée. Déconnectez Rompslomp et enregistrez à nouveau le jeton.",
   "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Une erreur s’est produite lors de l’enregistrement du jeton. Le champ n’a pas été effacé ; veuillez réessayer.",
   "legacy.break_minutes_min.341f437": "Pause : {minutes} min",
-  "legacy.enter_break_in_rompslomp.fe51724": "[SAISIR LA PAUSE DANS ROMPSLOMP]"
+  "legacy.enter_break_in_rompslomp.fe51724": "[SAISIR LA PAUSE DANS ROMPSLOMP]",
+  "legacy.round_start_and_finish_to_nearest_15_min.72893b7": "Arrondir le début et la fin aux 15 minutes",
+  "legacy.breaks_are_already_deducted_from_totals_do_not_su.b6bd0e9": "Les pauses sont déjà déduites des totaux. Ne les déduisez pas une deuxième fois.",
+  "legacy.add_to_finish_time_hours.9bcf466": "Ajouter à l’heure de fin (heures)",
+  "legacy.this_extends_the_finish_time_in_the_weekstaat_and.5fdb4fe": "Cela prolonge l’heure de fin dans le relevé hebdomadaire et l’export Rompslomp.",
+  "legacy.extra_time_must_be_between_0_and_24_hours.9abef2c": "Le temps supplémentaire doit être compris entre 0 et 24 heures."
 }

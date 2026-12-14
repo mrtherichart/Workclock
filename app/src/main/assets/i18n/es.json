@@ -527,5 +527,10 @@
   "legacy.the_saved_token_could_not_be_opened_because_its_s.c64d168": "No se pudo abrir el token guardado porque falta la clave de seguridad o está dañada. Desconecta Rompslomp y guarda el token de nuevo.",
   "legacy.something_went_wrong_while_saving_the_token_it_ha.c26f12f": "Se produjo un error al guardar el token. El campo no se ha borrado; inténtalo de nuevo.",
   "legacy.break_minutes_min.341f437": "Pausa: {minutes} min",
-  "legacy.enter_break_in_rompslomp.fe51724": "[INTRODUCIR PAUSA EN ROMPSLOMP]"
+  "legacy.enter_break_in_rompslomp.fe51724": "[INTRODUCIR PAUSA EN ROMPSLOMP]",
+  "legacy.round_start_and_finish_to_nearest_15_min.72893b7": "Redondear inicio y fin a los 15 minutos",
+  "legacy.breaks_are_already_deducted_from_totals_do_not_su.b6bd0e9": "Las pausas ya se han descontado de los totales. No las vuelva a descontar.",
+  "legacy.add_to_finish_time_hours.9bcf466": "Añadir a la hora de fin (horas)",
+  "legacy.this_extends_the_finish_time_in_the_weekstaat_and.5fdb4fe": "Esto amplía la hora de finalización en el resumen semanal y en la exportación de Rompslomp.",
+  "legacy.extra_time_must_be_between_0_and_24_hours.9abef2c": "El tiempo adicional debe estar entre 0 y 24 horas."
 }

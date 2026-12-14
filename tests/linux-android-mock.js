@@ -81,6 +81,14 @@
         assert(document.getElementById("weekTotalHours").textContent==="8u30","Work hours were not calculated correctly");
         assert(document.getElementById("weekTotalKm").textContent==="20","Kilometre total was incorrect");
         assert(document.getElementById("weekProjects").textContent.includes("Linux test project"),"Project not shown");
+        assert(document.getElementById("weekBreakNote").textContent.includes("Breaks are already deducted"),"Break deduction reminder is missing");
+        const roundSwitch=document.getElementById("weekRoundQuarter");
+        assert(roundSwitch.checked,"Weekstaat quarter-hour rounding should default on");
+        roundSwitch.click();
+        assert(!roundSwitch.checked&&localStorage.getItem("workclock-week-round-quarter")==="false","Weekstaat rounding switch did not persist its off state");
+        roundSwitch.click();
+        assert(roundSwitch.checked&&localStorage.getItem("workclock-week-round-quarter")==="true","Weekstaat rounding switch did not persist its on state");
+        assert(document.getElementById("manualExtraHours").step==="0.01","Extra time input must accept custom decimal hours");
         const heading=document.getElementById("weekHeading");
         assert(!document.getElementById("weekJumpGo"),"Extra week/year selectors must be removed");
         heading.click();

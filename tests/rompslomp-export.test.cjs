@@ -85,4 +85,17 @@ for(const date of [new Date(2026,0,1,12),new Date(2026,12-1,31,12),new Date(2027
   assert.equal(m.weekValue(monday),value,'ISO week conversion must round-trip');
   assert.equal(monday.getDay(),1,'Week selection must resolve to Monday');
 }
-console.log('Rompslomp export: independent start/end rounding, pause descriptions, proportional break allocation, tri-state selection, ISO week ranges and safe API-token save handling passed.');
+
+// Extra billable time is folded into the final recorded segment's finish time, never exported as a separate field.
+const extendedSegments=m.segmentsWithDayExtra({extraMinutes:75,segments:[
+  {id:"first",start:"2026-11-20T08:00:00.000Z",stop:"2026-11-20T12:00:00.000Z"},
+  {id:"last",start:"2026-11-20T12:00:00.000Z",stop:"2026-11-20T17:00:00.000Z"}
+]});
+assert.equal(extendedSegments[0].stop,"2026-11-20T12:00:00.000Z","Earlier project sections must remain unchanged.");
+assert.equal(extendedSegments[1].stop,"2026-11-20T18:15:00.000Z","Extra time must extend the final section finish.");
+const extendedTiming=m.calculateExportTiming(extendedSegments[1].start,extendedSegments[1].stop,30,true);
+assert.equal(extendedTiming.apiEnd.toISOString(),"2026-11-20T18:15:00.000Z");
+assert.equal(extendedTiming.durationMinutes,345,"The final section's exported duration includes extra time, less its allocated break.");
+assert.equal(m.segmentsWithDayExtra({extraMinutes:0,segments:[{id:"only",start:"2026-11-20T08:00:00.000Z",stop:"2026-11-20T16:00:00.000Z"}]})[0].stop,"2026-11-20T16:00:00.000Z");
+
+console.log('Rompslomp export: independent start/end rounding, pause descriptions, extra time folded into final end time, proportional break allocation, tri-state selection, ISO week ranges and safe API-token save handling passed.');
